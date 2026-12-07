@@ -29,7 +29,7 @@ export function routeNews(index: PackIndexEntry[], status: Record<string, RouteS
 export function updatesNeedYou(): boolean {
   const { fresh } = routeNews(packIndex.value, routeStatus.value);
   const k = appUpdate.value.status.kind;
-  return fresh.length > 0 || k === "available" || k === "ready" || k === "failed" || k === "needs-app";
+  return fresh.length > 0 || k === "available" || k === "ready" || k === "failed" || k === "needs-app" || appUpdate.value.siteCheck === "failed";
 }
 
 function AppLine({ st, riding }: { st: AppUpdateStatus; riding: boolean }) {
@@ -69,7 +69,7 @@ export function Updates({ riding = false }: { riding?: boolean }) {
   const c = updateCheck.value;
   const app = appUpdate.value.status;
   const { fresh, updated } = routeNews(packIndex.value, routeStatus.value);
-  const news = fresh.length > 0 || updated.length > 0 || app.kind !== "none";
+  const news = fresh.length > 0 || updated.length > 0 || app.kind !== "none" || appUpdate.value.siteCheck === "failed";
   const line = c.checking ? "Checking for new routes and app updates."
     : c.at === null ? "Not checked yet."
     : c.ok ? (news ? `Checked at ${fmtClock(c.at)}.` : `Up to date. Checked at ${fmtClock(c.at)}.`)
@@ -85,6 +85,9 @@ export function Updates({ riding = false }: { riding?: boolean }) {
       {fresh.length > 0 ? <p class="saved-note">{fresh.length === 1 ? "New route" : "New routes"}: {names(fresh)}. {fresh.length === 1 ? "Its card is" : "Their cards are"} below.</p> : null}
       {updated.length > 0 ? <p class="saved-note">{updated.length === 1 ? "Route update" : "Route updates"}: {names(updated)}.</p> : null}
       <AppLine st={app} riding={riding} />
+      {app.kind === "none" && appUpdate.value.siteCheck === "failed" ? (
+        <p class="saved-note" data-testid="app-check-failed">Could not check for a new version of the app. <a class="linkbtn" href={RELEASES} target="_blank" rel="noopener">Get the app</a></p>
+      ) : null}
       <button type="button" class="btn ghost" disabled={c.checking} onClick={check} data-testid="check-updates">{c.checking ? "Checking" : "Check for updates"}</button>
     </section>
   );

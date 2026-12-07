@@ -109,3 +109,12 @@ gone within 1.6 s of a close; taps both ways, effects re-armed going back and no
 past the last paragraph moves on), mixer tests (`stopEffects`, `seekVoiceTo`), and a browser test that taps the story
 screen both ways, then stops the story from the map. The sound check test now counts sounds from the catalogue (it
 still expected 21 effects).
+
+## The app update that never came (7 Dec 2026)
+
+Evgeny's phone never offered the day's app updates: Check for updates said "Up to date". The updater treats a site it
+cannot read exactly like a site with nothing newer, so the cause cannot be told from the phone. Not found from here
+(the native code, the manifest and its headers look right). Now: the Updates panel says "Could not check for a new
+version of the app" with a Get the app link when the site's app manifest cannot be read, and an APK without the
+updater is told an install brings the newer code instead of saying nothing. He installed the APK by hand; the next
+in-app update shows whether the updater works on his phone after a fresh install.

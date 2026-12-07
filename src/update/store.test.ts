@@ -70,7 +70,7 @@ describe("app update store", () => {
     const r = rig(apk);
     putSite(r.dev, apk);
     await r.store.start();
-    expect(last(r)).toEqual({ running: { version: apk.manifest.version, builtAt: apk.manifest.builtAt, source: "installed" }, status: { kind: "none" } });
+    expect(last(r)).toEqual({ running: { version: apk.manifest.version, builtAt: apk.manifest.builtAt, source: "installed" }, status: { kind: "none" }, siteCheck: "ok" });
     expect(r.plugin.calls).toEqual([]);
   });
 
@@ -190,7 +190,7 @@ describe("app update store", () => {
     expect(plugin.calls.filter((c) => c.startsWith("stage")).length).toBe(1);
   });
 
-  it("9. an APK without the plugin only reports what runs", async () => {
+  it("9. an APK without the plugin downloads nothing, and says an install brings the newer version", async () => {
     const apk = await APK(), next = await NEXT();
     const dev = memoryDevice();
     putSite(dev, next);
@@ -201,8 +201,16 @@ describe("app update store", () => {
       publish: (s) => { states.push(s); },
     });
     await store.start();
-    expect(states.at(-1)!.status).toEqual({ kind: "none" });
+    expect(states.at(-1)!.status).toEqual({ kind: "needs-app" });
     expect(dev.requests.some((u) => u.endsWith(".js"))).toBe(false);
+  });
+
+  it("9b. a site that cannot be read is reported, not taken for up to date (7 Dec 2026)", async () => {
+    const apk = await APK();
+    const r = rig(apk);
+    await r.store.start(); // nothing on the site
+    expect(last(r).status).toEqual({ kind: "none" });
+    expect(last(r).siteCheck).toBe("failed");
   });
 
   it("10. a manifest that is not what the build writes is ignored", () => {

@@ -213,7 +213,13 @@ export type AppUpdateStatus =
   /** The newer version needs native changes this APK does not have: a one-time install. */
   | { kind: "needs-app" };
 
-export interface AppUpdateState { running: AppVersion | null; status: AppUpdateStatus }
+export interface AppUpdateState {
+  running: AppVersion | null;
+  status: AppUpdateStatus;
+  /** How the last look at the site's app manifest went: null before the first. "failed" is shown, so a phone that
+   * cannot check never just says it is up to date (7 Dec 2026). */
+  siteCheck?: "ok" | "failed" | null;
+}
 
 /** What the Android app has of a route. The web app does not use this (it reads the site as before). */
 export type RouteStatus =

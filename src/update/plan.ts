@@ -62,14 +62,19 @@ export function planApp(input: AppPlanInput): AppPlan {
   const { builtIn, info, record, site, riding, wifi, wanted, transfer, cost } = input;
   const running = runningVersion(builtIn, info, record);
   const none = (action: AppAction = { kind: "none" }): AppPlan => ({ running, status: { kind: "none" }, action });
-  if (!info || !running) return none();
+  const install: AppPlan = { running, status: { kind: "needs-app" }, action: { kind: "none" } };
+  if (!running) return none();
+  const newerOnSite = !!site && site.version !== running.version && stamp(site.builtAt) > stamp(running.builtAt);
+  // no updater on this phone (or it would not answer): only an install brings the newer code
+  if (!info) return newerOnSite ? install : none();
   const staged = info.next && !info.bad.includes(info.next) && info.next !== running.version ? info.next : null;
   // a ride never runs with a staged version waiting: Android may restart the app mid-ride
   if (riding && staged) return { running, status: { kind: "ready" }, action: { kind: "unstage" } };
 
-  const newer = !!site && site.version !== running.version && stamp(site.builtAt) > stamp(running.builtAt) && !info.bad.includes(site.version);
+  const newer = newerOnSite && !info.bad.includes(site!.version);
   if (!newer || !site) {
     // the site cannot be read, or has nothing newer: a version staged earlier still starts next time
+    // (a version set aside, because it failed to start or the rider went back from it, is not offered again)
     return staged ? { running, status: { kind: "ready" }, action: { kind: "none" } } : none();
   }
   if (site.native > info.level) return { running, status: { kind: "needs-app" }, action: { kind: "none" } };

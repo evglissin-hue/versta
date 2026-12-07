@@ -81,6 +81,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
   let wanted = false;
   let cost: { version: string; bytes: number } | null = null;
   let lastOkCheck = -Infinity;
+  let siteCheck: "ok" | "failed" | null = null;
   let checking: Promise<void> | null = null;
   let pumping: Promise<void> | null = null;
   let last: AppPlan = { running: null, status: { kind: "none" }, action: { kind: "none" } };
@@ -96,7 +97,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
   }
   function publish(): AppPlan {
     last = compute();
-    deps.publish({ running: last.running, status: last.status });
+    deps.publish({ running: last.running, status: last.status, siteCheck });
     return last;
   }
 
@@ -235,12 +236,14 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
   }
 
   async function readSite(): Promise<void> {
+    siteCheck = "failed";
     try {
       const res = await dev.getText(`${deps.siteUrl}app/manifest.json`, MANIFEST_TIMEOUT_MS);
       if (res.status !== 200) return;
       const m = validManifest(JSON.parse(res.text));
       if (!m) return;
       site = m;
+      siteCheck = "ok";
       lastOkCheck = deps.now();
       workOutCost();
     } catch { /* unreachable: the phone keeps the code it has */ }
