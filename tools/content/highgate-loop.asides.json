@@ -1,0 +1,102 @@
+[
+ {
+  "id": "agar-town",
+  "seg": 1,
+  "street": "Agar Grove",
+  "near": [
+   -0.1345,
+   51.542
+  ],
+  "frac": 0.5,
+  "title": "Agar Town",
+  "tags": [],
+  "text": "Agar Grove is named for William Agar, a lawyer who owned the fields here. In the 1840s the fields became Agar Town, a slum of cheap cottages with no proper drains. In 1866 the Midland Railway bought it up and pulled it down to make room for the line into St Pancras station. Thousands of people lost their homes, and almost nothing of it remains."
+ },
+ {
+  "id": "nemtsov-place",
+  "seg": 2,
+  "street": "Highgate Road",
+  "near": [
+   -0.1507,
+   51.5615
+  ],
+  "frac": 0.6,
+  "title": "A name for a roundabout",
+  "tags": [
+   "Russia"
+  ],
+  "text": "The roundabout ahead, at the foot of Swain's Lane, has been called Boris Nemtsov Place since November 2022. Nemtsov was a deputy prime minister of Russia under Yeltsin, and later a leading opponent of Putin. He was shot dead near the Kremlin on the twenty seventh of February 2015. Camden chose the spot partly because the Russian Trade Delegation stands just up Highgate West Hill."
+ },
+ {
+  "id": "parliament-hill",
+  "seg": 3,
+  "street": "",
+  "near": [
+   -0.1546,
+   51.5582
+  ],
+  "frac": 0.5,
+  "title": "The hill with a legend",
+  "tags": [],
+  "text": "The hill to the west is Parliament Hill. A legend says the Gunpowder plotters of 1605 meant to stand on it and watch Parliament blow up. No evidence supports it. Another legend puts the grave of Boudicca there, and that has no evidence either. What is certain is the view: on a clear day the Palace of Westminster is among the towers you can pick out."
+ },
+ {
+  "id": "gospel-oak",
+  "seg": 3,
+  "street": "Cressy Road",
+  "frac": 0.25,
+  "title": "Gospel Oak",
+  "tags": [],
+  "text": "This district takes its name from a tree. A Gospel Oak marked the boundary between the parishes of Hampstead and St Pancras. At the yearly beating of the bounds, a passage from the Gospel was read beneath it. The tree is long gone, but the name is on the railway station, the school and the street signs around you."
+ },
+ {
+  "id": "engels",
+  "seg": 4,
+  "street": "Regent's Park Road",
+  "near": [
+   -0.1573,
+   51.5405
+  ],
+  "frac": 0.3,
+  "title": "Engels at number 122",
+  "tags": [
+   "Russia"
+  ],
+  "text": "Number 122 is where Friedrich Engels lived from 1870 until 1894. Marx, who lived nearby, called almost every day. Engels worked at his family's cotton firm in Manchester for about twenty years to pay Marx's bills. In 1894 he moved to number 41, further along the same road, and when he died in 1895 his ashes were scattered into the sea off Beachy Head."
+ },
+ {
+  "id": "winnie-bear",
+  "seg": 4,
+  "street": "The Broad Walk",
+  "frac": 0.9,
+  "title": "Winnie the bear",
+  "tags": [],
+  "text": "Close by is London Zoo. In 1914 a Canadian army vet, Harry Colebourn, buys a black bear cub at a railway station in Ontario and names her Winnipeg, after his home town. She goes with his regiment to England, and then to the zoo, where she lives until 1934. A small boy called Christopher Robin Milne comes to see her, and gives his teddy bear her name."
+ },
+ {
+  "id": "keynes",
+  "seg": 6,
+  "street": "Gordon Square",
+  "near": [
+   -0.13,
+   51.5243
+  ],
+  "frac": 0.5,
+  "title": "The economist and the ballerina",
+  "tags": [
+   "Russia"
+  ],
+  "text": "Number 46 on this square is the London home of John Maynard Keynes, the economist. In 1925 he marries Lydia Lopokova, a star of Diaghilev's Ballets Russes, and she moves in. His Bloomsbury friends are not sure what to make of her. The marriage lasts until his death in 1946."
+ },
+ {
+  "id": "lenin-richter",
+  "seg": 6,
+  "street": "Margery Street",
+  "frac": 0.2,
+  "title": "Mr and Mrs Richter",
+  "tags": [
+   "Russia"
+  ],
+  "text": "A few streets north of here stood Holford Square. In April 1902 a Russian couple take rooms at number 30 as Mr and Mrs Richter. They are Lenin and Nadezhda Krupskaya, and he is editing the revolutionary paper Iskra, printed in Clerkenwell. They stay a year. The square was bombed in the war, and its site is now Bevin Court, a block of flats by Berthold Lubetkin, who had made a memorial to Lenin for the square in 1942. It is said the block was first to be called Lenin Court, and that the vandalised memorial lies buried beneath it."
+ }
+]

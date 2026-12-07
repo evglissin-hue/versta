@@ -56,3 +56,35 @@ Not done:
 
 - No picture for the Brotherhood Church, Hackney Wick or the home closer (no public domain picture found).
 - Seg 2 and the second half of seg 3 have no passing-by story.
+
+## Highgate Loop (shipped later the same day)
+
+Evgeny asked for the Highgate Loop after the Lea Valley Loop went live. `highgate-loop`, "Highgate Loop": 18 km,
+7 stops, 10 stories (7 core), 8 passing-by stories, about 20 minutes of listening. Gentle way to the cemetery gates
+(the lower half of Swain's Lane, turn back), the Parliament Hill Fields cycle path, the Broad Walk in Regent's Park
+(shared use; OSM tags it a cycleway).
+
+Quality check (master, against sources found by search; Wikipedia's API was rate limited):
+
+- Ernst the barber: 402a Caledonian Road and the 1910 overnight visit come from one local history blog (another guide
+  says number 156), so both are hedged ("by most accounts", "according to later accounts"). Portland prison and the
+  Bow Street detail removed; the sentence is seven years with hard labour (MI5, National Archives).
+- Rimbaud and Verlaine: English Heritage agreed a blue plaque in 2004 and the owner of the day refused (London
+  Remembers, Camden New Journal). "Farm boy" changed: Rimbaud was from Charleville.
+- Litvinenko: no Orthodox priest at the burial. An imam said prayers against the widow's wish for a burial without
+  religion (AP, NY Sun). "This month" removed so the story does not date; age removed (reports differ).
+- Marx: the remains were moved in 1954 and the monument unveiled in 1956 (the draft had both in 1956). Marble plinth.
+  The 1970 pipe bomb and the 2019 hammer and paint attacks confirmed. The Russian censor told as his reasoning, not a
+  quote.
+- Lonsdale: the flat in the White House is confirmed (Time, 1961; Corera). The MI5 post in the next flat comes from
+  the hotel's own history and is hedged.
+- Asides: the Roundhouse (600 m off the line) and the New River dropped; Marx's last home dropped (it repeats the
+  cemetery story). Added: Keynes and Lydia Lopokova at 46 Gordon Square, and Lenin as Mr Richter at 30 Holford
+  Square (the Lenin Court name and the buried memorial are told as "it is said").
+
+Dead-end hunt: the whole ride test found two asides that never played (each was anchored inside 80 m of a turn) and
+a sparse ride that heard every aside, so rich mode could play no more. Asides were moved to long stretches and Gospel
+Oak put back; all 65 whole ride tests pass. Browser rides (`npx playwright test -g highgate-loop`): 4 pass.
+
+Rider's seat: Home card, arrival, story, stop sheet, stops list, aside and finish at 390 x 844 in light and dark.
+Nothing misread.

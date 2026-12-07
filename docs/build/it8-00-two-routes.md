@@ -6,8 +6,8 @@ up than the Swain's Lane climb. Standing wishes from earlier rides: mostly bike 
 the other rides do not go, 1.5 to 2 hours of riding; quality, not quantity; small deviations from the line are fine
 for core stops so the subject can be seen; core stories can be a little longer.
 
-Update the same day: Evgeny asked to focus on the Lea Valley Loop. It ships in this iteration; the Highgate Loop is
-parked with its line planned (see `iteration-8-rounds.md`).
+Update the same day: Evgeny asked to focus on the Lea Valley Loop, which shipped first. The Highgate Loop followed the
+same afternoon (see `iteration-8-rounds.md`).
 
 Read first: `CLAUDE.md`, `docs/adding-a-route.md`, and for the content shape and voice
 `tools/content/chelsea-loop.route.json`, `tools/content/royal-docks.route.json` and their `.asides.json`.

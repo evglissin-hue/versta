@@ -1,0 +1,317 @@
+[
+ {
+  "id": "highgate-loop",
+  "name": "Highgate Loop",
+  "mode": "bicycling",
+  "km": 19,
+  "ride": "1.5 h",
+  "blurb": "Up Caledonian Road past Pentonville, through Camden on Cycleway 6 to the gates of Highgate Cemetery by the gentle lower half of Swain's Lane, then back by Gospel Oak, Belsize Park and Regent's Park. A German spymaster's barber, two poets and a herring, Marx and Litvinenko on one lane, and the flats and the park where Moscow found the Cambridge spies.",
+  "card_blurb": "North on Cycleway 6 to the gates of Highgate Cemetery, then back by Belsize Park and Regent's Park.",
+  "legs": [
+   {
+    "name": "Out: Camden and Highgate",
+    "from": 0,
+    "to": 2
+   },
+   {
+    "name": "Back: the Heath, Belsize Park and Regent's Park",
+    "from": 3,
+    "to": 6
+   }
+  ],
+  "stops": [
+   {
+    "id": "pentonville",
+    "name": "Pentonville Prison, Caledonian Road",
+    "lat": 51.544854,
+    "lng": -0.117731,
+    "amb": "oldstreet",
+    "note": "Stop on Caledonian Road at the prison's main gate. Look at the gatehouse and the high wall. Number 402a, where the barber had his shop, is about two hundred metres back down the road.",
+    "stories": [
+     {
+      "title": "The Kaiser's barber",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Spies"
+      ],
+      "paras": [
+       "Look at the prison gate, then turn south down Caledonian Road. About two hundred metres that way, at number 402a by most accounts, a barber's shop stands in 1910. Its owner is Karl Gustav Ernst, a German who cuts hair and keeps a secret.",
+       "Ernst is one of three German barbers recruited by Gustav Steinhauer. Steinhauer runs the British section of the German navy's intelligence service. He once trained with the Pinkerton detectives in Chicago. His agents in England do not write to Berlin. They write to a barber, and the barber sends the letter on. Ernst is a letter box.",
+       "In May 1910 the kings of Europe arrive in London for the funeral of Edward the Seventh, and the Kaiser comes with them. According to later accounts, Special Branch follows a senior German officer to this shop, where he stays the night. That looks wrong. A Home Office warrant is signed, and the Post Office starts to open every letter going in or out of the address.",
+       "The letters go to the Secret Service Bureau, founded in 1909 under Captain Vernon Kell, the service that becomes MI5. From 1911 Kell's people read what Steinhauer's agents send about ships and harbours, copy it and let it go on its way. Between 1911 and 1914, it is later said, more than eleven hundred such letters pass through their hands. Steinhauer never suspects.",
+       "On the fourth of August 1914 Britain goes to war. The next day the Home Secretary tells Parliament that twenty one spies and suspected spies have been arrested in the last twenty four hours. Ernst is one of them. Historians have since questioned the count.",
+       "At his trial it comes out that for four years his post has been read before he saw it. In November 1914 he is sentenced to seven years with hard labour. The letter box on Caledonian Road is shut for good."
+      ],
+      "music": "noir",
+      "sfx": [
+       {
+        "para": 2,
+        "name": "letter-open"
+       },
+       {
+        "para": 4,
+        "name": "door-knock"
+       }
+      ]
+     },
+     {
+      "title": "The man in the prison yard",
+      "kind": "optional",
+      "mood": "minor",
+      "amb": "solemn",
+      "tags": [
+       "Spies"
+      ],
+      "paras": [
+       "Behind this wall, on the third of August 1916, Roger Casement is hanged. He is fifty one. He was a British consul, knighted for his reports on cruelty in the Congo and in Peru, and he dies a convicted traitor.",
+       "In 1914 he goes to Germany to look for help for Irish independence. He tries to raise an Irish Brigade from Irish prisoners of war, and finds only a few dozen men.",
+       "In April 1916 a German submarine, U 19, puts him ashore on Banna Strand in County Kerry, three days before the Easter Rising. Police arrest him within hours. He is brought to London and tried for treason in June.",
+       "He is sentenced to death. Writers including George Bernard Shaw and Arthur Conan Doyle ask for a reprieve. Then extracts from his private diaries, which describe homosexual encounters, are shown to journalists and officials, in Britain and in America. Many people believe they were shown to turn support away, and they hurt the campaign. Whether the diaries were his own was argued for decades. Most historians now accept that they were.",
+       "He is buried inside the prison. In 1965 the British government returns his remains, and Ireland gives him a state funeral in Dublin."
+      ],
+      "music": "solemn",
+      "sfx": [
+       {
+        "para": 3,
+        "name": "cell-door"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "royal-college-street",
+    "name": "Royal College Street, number 8",
+    "lat": 51.5362,
+    "lng": -0.1335,
+    "amb": "oldstreet",
+    "note": "Stop on the cycle track by number 8, at the south end of Royal College Street. Look for the plaque on the house front.",
+    "arrive_radius": 25,
+    "stories": [
+     {
+      "title": "The herring",
+      "kind": "core",
+      "mood": "minor",
+      "paras": [
+       "You are at the south end of Royal College Street. A few steps along, number 8 has a plaque saying that the French poets Paul Verlaine and Arthur Rimbaud lived here from May to July 1873. It is not an official blue plaque. English Heritage agreed to one in 2004, but the owner of the day refused.",
+       "They first come to London in September 1872. Rimbaud is a teenager from Charleville in the Ardennes who writes like nobody else. Verlaine is the older poet, who has left his wife and baby son in Paris to be with him. They drink, they quarrel and they walk everywhere. In May 1873 they take rooms here, in what is then Great College Street.",
+       "The story told about the end is small and domestic. Rimbaud sits on an upstairs window sill with his legs hanging out. He sees Verlaine coming home with supper, a bottle of oil and a herring dangling from his fingers. Rimbaud shouts something rude about how he looks. It is a story repeated in the books, not a documented fact, but it is the one London tells.",
+       "Verlaine says nothing. He goes inside, packs his bag, and in early July takes a boat to Belgium. Rimbaud follows him to Brussels. The quarrel goes on.",
+       "On the tenth of July, in a room in Brussels, Verlaine, drunk and desperate, fires a revolver and wounds Rimbaud in the wrist. He is arrested, and sentenced to two years in prison. He serves most of it at Mons.",
+       "Rimbaud goes back to his mother's farm and finishes A Season in Hell. A few years later, still young, he gives up poetry for good."
+      ],
+      "music": "noir",
+      "sfx": []
+     }
+    ]
+   },
+   {
+    "id": "highgate-cemetery",
+    "name": "Highgate Cemetery, Swain's Lane",
+    "lat": 51.566783,
+    "lng": -0.146592,
+    "amb": "burial",
+    "note": "Stop on Swain's Lane between the East and West cemetery gates. The graves are behind the walls and railings. Stay on the lane.",
+    "arrive_radius": 25,
+    "stories": [
+     {
+      "title": "Polonium in the teapot",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Spies",
+       "Russia"
+      ],
+      "paras": [
+       "You are between the two gates of Highgate Cemetery. On the seventh of December 2006, in rain and hail, a sealed, lead lined coffin is lowered into the ground in the West Cemetery, behind the wall on the west side of the lane.",
+       "The man inside is Alexander Litvinenko, a former officer of the Russian security service, the FSB. He fled to Britain, he spoke out against Vladimir Putin, and he advised British intelligence.",
+       "On the first of November 2006 he meets two Russians, Andrei Lugovoi and Dmitri Kovtun, in the Pine Bar of the Millennium Hotel in Grosvenor Square. There is a pot of green tea on the table. That evening he falls ill. The cause is polonium 210, a radioactive element almost harmless outside the body and deadly inside it. He dies in University College Hospital on the twenty third of November. Police find traces of it across London, and the worst of all in that teapot.",
+       "At the grave an imam says Muslim prayers. His widow, Marina, had asked for a burial without religion, and whether he really became a Muslim on his deathbed is still argued. Britain asks Russia to hand over Lugovoi for trial. Russia refuses, saying its constitution forbids it.",
+       "In January 2016 a public inquiry led by Sir Robert Owen reports. It finds that Lugovoi and Kovtun poisoned him, and that they were acting for the FSB. It finds that the operation was probably approved by the head of the FSB, Nikolai Patrushev, and by President Putin. The Russian government rejects the report. Both men have always denied it."
+      ],
+      "music": "noir",
+      "sfx": [
+       {
+        "para": 2,
+        "name": "teacup"
+       }
+      ]
+     },
+     {
+      "title": "Eleven mourners",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Russia"
+      ],
+      "paras": [
+       "Across the lane, inside the East Cemetery, a huge bronze head stands on a marble plinth. It is the most visited grave in this cemetery, and for many visitors it is the reason to come.",
+       "Karl Marx dies on the fourteenth of March 1883 in an armchair at his home in Maitland Park Road, a short ride from here. He is sixty four, stateless and worn out, and he has outlived his wife Jenny by fifteen months. Three days later a small party follows his coffin up this hill. Only about eleven people stand at the grave.",
+       "Friedrich Engels speaks, in English. He says that humanity has lost its greatest thinker, that Marx was the best hated and most slandered man of his age, and that his name and his work would last. Marx is buried with Jenny in a plain plot, a little way from where he lies today.",
+       "In 1954 the family's remains are moved here, to a more prominent spot, and in 1956 the Communist Party of Great Britain unveils the monument. The bust is by Laurence Bradshaw. On the plinth are the last line of the Communist Manifesto, workers of all lands, unite, and a line from Marx's notes on Feuerbach: the philosophers have only interpreted the world, the point is to change it.",
+       "The pilgrims come from everywhere, delegations from Moscow and Beijing among them. The first foreign edition of Capital is in Russian, in 1872. The Tsar's censor passes it, on the grounds that few Russians will read it and fewer still will understand it. In 1970 someone tries to blow the monument up with a pipe bomb. In 2019 it is attacked with a hammer and red paint. It is still here."
+      ],
+      "music": "solemn",
+      "sfx": [
+       {
+        "para": 1,
+        "name": "horse-cart"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "isokon",
+    "name": "The Isokon, Lawn Road",
+    "lat": 51.55175,
+    "lng": -0.1615,
+    "amb": "oldstreet",
+    "note": "Stop across Lawn Road from the Isokon building. Look for the long white balconies and the concrete frame.",
+    "stories": [
+     {
+      "title": "Otto in the flats",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Spies",
+       "Russia"
+      ],
+      "paras": [
+       "Across Lawn Road stands the Isokon building, a long white block of flats with balconies like the deck of a liner. It opens in 1934. Soon one of its tenants is a quiet, polite Austrian called Arnold Deutsch.",
+       "Deutsch is about thirty. He has a doctorate in chemistry from Vienna, and he has been a communist since he was a student. Moscow has trained him as an illegal, a spy with no embassy to hide behind. He comes to Britain in 1934 under his own name, so that his degrees will be believed, and in October he enrols to study psychology at University College London. His codename is Stefan, and to his agents he is Otto.",
+       "His wife Josefine joins him in 1935. She has been trained in Moscow as a radio operator.",
+       "Deutsch has a new idea. Do not recruit open communists, who are watched. Recruit clever young radicals at Cambridge and tell them to drop their politics. Let them rise in the Foreign Office, in the secret services, in the establishment, and wait. Over three years he is said to recruit about twenty agents and to be in touch with twenty nine. Among them are Kim Philby, Donald Maclean and Guy Burgess, the first of the Cambridge spies.",
+       "In September 1937, in the middle of Stalin's purges, he is called back to Moscow. Many recalled agents are shot. Deutsch is not, and he works on forgery and handwriting. His end is unclear. One account says he drowns in 1942, when a Soviet ship, the Donbass, is sunk on the way to America. The sources disagree."
+      ],
+      "music": "noir",
+      "sfx": [
+       {
+        "para": 1,
+        "name": "typewriter"
+       }
+      ]
+     },
+     {
+      "title": "The building with a bar",
+      "kind": "optional",
+      "mood": "bright",
+      "paras": [
+       "Look at the building. It is concrete, flat roofed, with long balconies and no ornament at all, and in 1934 that is shocking. It is called the Lawn Road Flats, and its owner's company calls it Isokon.",
+       "The architect is a Canadian, Wells Coates, and the clients are Jack and Molly Pritchard. They want small flats for people who do not want servants, with meals sent up from a shared kitchen and a porter at the door.",
+       "When the Nazis drive artists out of Germany, some come here. Walter Gropius, founder of the Bauhaus, lives in the building from 1934 until he leaves for America in 1937. The designer Marcel Breuer and the painter and photographer Laszlo Moholy Nagy live here too. Breuer designs the Isobar, a club bar for the tenants, which opens in 1937.",
+       "During the war the crime writer Agatha Christie and her husband, the archaeologist Max Mallowan, take a flat here. The block was built for the modern world, and in its first years it holds some of the people who made it."
+      ],
+      "music": "bright",
+      "sfx": [
+       {
+        "para": 2,
+        "name": "teacup"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "regents-park",
+    "name": "Regent's Park, the Broad Walk",
+    "lat": 51.52827,
+    "lng": -0.149868,
+    "amb": "park",
+    "note": "Stop on Chester Road where it crosses the Broad Walk. Look along the avenue of trees and picture two men on a bench.",
+    "stories": [
+     {
+      "title": "The man on the bench",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Spies",
+       "Russia"
+      ],
+      "paras": [
+       "You stand where Chester Road crosses the Broad Walk, a wide avenue of trees. In the summer of 1934 a young Englishman comes into this park to meet a stranger.",
+       "He is Kim Philby. He is twenty two, with a Cambridge degree, and he has just come back from Vienna, where in February he married Litzi Friedmann, a communist, to help her leave Austria. Litzi has a friend in London, Edith, who is now Edith Tudor Hart, a photographer and a Soviet agent. Edith knew Arnold Deutsch in Vienna.",
+       "Edith tells Deutsch that Philby could be useful, and Philby is brought to Regent's Park, where Deutsch waits under the name Otto. The date in the accounts is the first of July 1934, though some give June. Philby told the story himself years later, and the Soviet files tell it too, and they differ in detail. Where in the park the two men sit is not recorded.",
+       "A park is a good place for this. Two men on a bench can talk for an hour and nobody listens.",
+       "Deutsch asks Philby to break with all his communist friends. He must make himself look like the opposite. He must become, to all outward appearances, a conventional member of the class he is committed to opposing, even a Nazi sympathiser, so that doors will open. Deutsch gives him the codename Söhnchen, little son. He starts to teach him how to arrange a meeting, how to leave a message, how to tell if a telephone is bugged and how to spot a man following you.",
+       "His first task is to spy on his own father, Harry St John Philby, the explorer, who is thought to have papers worth seeing. He goes on working for Moscow for almost thirty years."
+      ],
+      "music": "noir",
+      "sfx": [
+       {
+        "para": 0,
+        "name": "birdsong"
+       },
+       {
+        "para": 4,
+        "name": "footsteps"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "white-house",
+    "name": "The White House, Albany Street",
+    "lat": 51.5256,
+    "lng": -0.1442,
+    "amb": "oldstreet",
+    "note": "Stop outside the White House block on Albany Street, now the Melia White House hotel. Look up at the long white front.",
+    "stories": [
+     {
+      "title": "Gordon Lonsdale of the White House",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Spies",
+       "Russia"
+      ],
+      "paras": [
+       "You are outside the White House, a block of flats from the 1930s, now a hotel. In the late 1950s a Canadian businessman called Gordon Lonsdale has a flat in this block. He sells jukeboxes and bubble gum machines, travels to Europe, studies Chinese at the School of Oriental and African Studies, and has many friends.",
+       "Almost none of it is true. He is Konon Molody, born in Moscow in 1922. The real Gordon Lonsdale was born in Ontario and is believed to have died in Finland in the 1940s. The Soviets took his papers.",
+       "His real job is to run the Portland ring. Harry Houghton is a clerk at the Admiralty Underwater Weapons Establishment at Portland, and Ethel Gee is a filing clerk there. They pass secrets about British submarines. Lonsdale passes the film to a couple in a house in Ruislip, Peter and Helen Kroger, who are really Americans, Morris and Lona Cohen. A radio under their kitchen floor sends it to Moscow.",
+       "In 1960 a tip from a Polish intelligence officer leads MI5 to Houghton. Watchers follow him, and find Lonsdale. In his bank box on Great Portland Street they find cameras and a cigarette lighter with one time pads hidden inside. MI5, it is said, takes the flat next to his here, to listen for his radio.",
+       "On Saturday the seventh of January 1961 Special Branch arrests Houghton, Gee and Lonsdale as they meet by the Old Vic, near Waterloo Bridge. The Krogers are arrested that evening. The search of the Ruislip house takes more than a week.",
+       "At the Old Bailey in March Lonsdale gets twenty five years, the Krogers twenty, Houghton and Gee fifteen. On the twenty second of April 1964 Lonsdale is swapped in Berlin for Greville Wynne, a British businessman jailed in Moscow for carrying secrets from Oleg Penkovsky, a Soviet officer who spied for the West."
+      ],
+      "music": "noir",
+      "sfx": [
+       {
+        "para": 2,
+        "name": "radio-static"
+       },
+       {
+        "para": 5,
+        "name": "newspaper"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "name": "Wenlock Basin, home",
+    "lat": 51.53153,
+    "lng": -0.096019,
+    "amb": "canal",
+    "note": "Wenlock Basin, and the ride is done.",
+    "pack_id": "wenlock-basin",
+    "pack_name": "Wenlock Basin",
+    "stories": [
+     {
+      "title": "The road with a chapel",
+      "kind": "optional",
+      "mood": "bright",
+      "amb": "basin",
+      "paras": [
+       "You are home. Just to the south runs City Road. It is laid out in 1761, so that herds and carts can skirt the crowded streets of the City.",
+       "On it stands the chapel John Wesley opens in 1778. He preaches here until he dies in 1791, and he is buried in the ground behind it. His own house stands next door, with the small room where he prayed each morning. It is a museum now. That is the end of the ride."
+      ],
+      "music": "bright"
+     }
+    ]
+   }
+  ]
+ }
+]

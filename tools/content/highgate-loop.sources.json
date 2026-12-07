@@ -1,0 +1,117 @@
+{
+ "sources": {
+  "pentonville-0": [
+   "https://www.nationalarchives.gov.uk/mi5-official-secrets",
+   "https://cdn.nationalarchives.gov.uk/documents/mi5-official-secrets-show-notes.pdf",
+   "https://kilburnwesthampstead.blogspot.com/2021/11/a-german-spy-in-kilburn-and-three.html",
+   "https://en.wikipedia.org/wiki/Gustav_Steinhauer",
+   "https://www.shadyoldlady.com/location/221",
+   "https://www.gutenberg.org/cache/epub/41457/pg41457-images.html",
+   "https://beta.nationalarchives.gov.uk/catalogue/id/C762625"
+  ],
+  "pentonville-1": [
+   "https://en.wikipedia.org/wiki/Roger_Casement"
+  ],
+  "royal-college-street-0": [
+   "https://londonremembers.com/memorials/verlaine-and-rimbaud",
+   "https://www.camdennewjournal.co.uk/article/rimbaud-in-royal-college-street",
+   "https://camdenguides.com/what-an-odd-couple-rimbaud-and-verlaine/"
+  ],
+  "highgate-cemetery-0": [
+   "https://en.wikipedia.org/wiki/Alexander_Litvinenko",
+   "https://www.aljazeera.com/news/2006/12/7/poisoned-spy-buried-in-uk",
+   "https://www.npr.org/2016/01/21/463865354/vladimir-putin-probably-approved-murder-of-russian-spy-british-report-says",
+   "https://itv.com/news/2016-01-21/alexander-litvinenko-report-the-main-findings-of-sir-robert-owens-inquiry"
+  ],
+  "highgate-cemetery-1": [
+   "https://en.wikipedia.org/wiki/Karl_Marx",
+   "https://en.wikipedia.org/wiki/Highgate_Cemetery"
+  ],
+  "isokon-0": [
+   "https://en.wikipedia.org/wiki/Arnold_Deutsch"
+  ],
+  "isokon-1": [
+   "https://en.wikipedia.org/wiki/Isokon"
+  ],
+  "regents-park-0": [
+   "https://en.wikipedia.org/wiki/Arnold_Deutsch",
+   "https://en.wikipedia.org/wiki/Edith_Tudor-Hart",
+   "https://en.wikipedia.org/wiki/Kim_Philby"
+  ],
+  "white-house-0": [
+   "https://en.wikipedia.org/wiki/Konon_Molody",
+   "https://en.wikipedia.org/wiki/Portland_spy_ring",
+   "https://www.mi5.gov.uk/portland-spy-ring"
+  ],
+  "home-0": [
+   "https://en.wikipedia.org/wiki/City_Road",
+   "https://en.wikipedia.org/wiki/Wesley%27s_Chapel"
+  ],
+  "aside:nemtsov-place": [
+   "https://news.camden.gov.uk/camden-becomes-first-place-in-uk-to-commemorate-russian-pro-democracy-campaigner-boris-nemtsov/",
+   "https://www.camdennewjournal.co.uk/article/highgate-roundabout-officially-becomes-boris-nemtsov-place"
+  ],
+  "aside:agar-town": [
+   "https://en.wikipedia.org/wiki/Agar_Town"
+  ],
+  "aside:roundhouse": [
+   "https://en.wikipedia.org/wiki/Roundhouse_(venue)"
+  ],
+  "aside:parliament-hill": [
+   "https://en.wikipedia.org/wiki/Parliament_Hill"
+  ],
+  "aside:gospel-oak": [
+   "https://en.wikipedia.org/wiki/Gospel_Oak"
+  ],
+  "aside:marx-home": [
+   "https://en.wikipedia.org/wiki/Karl_Marx"
+  ],
+  "aside:engels": [
+   "https://en.wikipedia.org/wiki/Friedrich_Engels"
+  ],
+  "aside:winnie-bear": [
+   "https://en.wikipedia.org/wiki/Winnipeg_(bear)"
+  ],
+  "aside:new-river": [
+   "https://en.wikipedia.org/wiki/New_River_(England)"
+  ]
+ },
+ "pictures": {
+  "pentonville-0": {
+   "source": "https://commons.wikimedia.org/wiki/File:Pentonvilleiso19.jpg",
+   "licence": "Public domain (Wikimedia Commons)"
+  },
+  "highgate-cemetery-1": {
+   "source": "https://commons.wikimedia.org/wiki/File:Karl_Marx_001.jpg",
+   "licence": "Public domain (Wikimedia Commons)"
+  },
+  "regents-park-0": {
+   "source": "https://commons.wikimedia.org/wiki/File:Kim_Philby_1955.jpg",
+   "licence": "Public domain (Wikimedia Commons)"
+  },
+  "white-house-0": {
+   "source": "https://commons.wikimedia.org/wiki/File:Konon_Molody_1961.jpg",
+   "licence": "Public domain (Wikimedia Commons)"
+  },
+  "hero": {
+   "source": "https://commons.wikimedia.org/wiki/File:Pentonvilleiso19.jpg",
+   "licence": "Public domain (Wikimedia Commons)"
+  }
+ },
+ "doubts": [
+  "Ernst's shop address: the Kilburn and West Hampstead history blog gives 402a Caledonian Road (OSM puts 402a about 210 m south of the prison gate); the Shady Old Lady guide, crediting Knowledge of London, says number 156, beside the canal bridge. The text says 'number 402a by most accounts' and 'about two hundred metres' south. Could not reach Papers Past or MI5 pages (blocked), so no contemporary newspaper check. NB the barber's own address was not confirmed from the trial reports.",
+  "Ernst: the 1910 Kaiser visit and Home Office warrant come from the Kilburn blog only (MI5 and Wikipedia confirm 'intercepted letters 1911 to 1914', 1,189, for Steinhauer's agents in general, not Ernst alone). Sentence of seven years on 13 November 1914 at the Old Bailey and Portland prison: blog only; MI5/National Archives say seven years hard labour. Text hedges the interception count as 'later said'.",
+  "Casement: all facts written from memory, no source page read (Wikipedia was rate limited). Check: 21 April 1916 landing from U 19, 26 to 29 June 1916 trial, Shaw and Conan Doyle reprieve appeals, diaries shown to press and officials, 1965 return of remains. 'Most historians now accept the diaries as his' is general consensus (2002 forensic report), not checked. Casement portrait: file Portrait_of_Roger_Casement_P557.jpg (Commons says public domain) used only if downloaded; see pics.",
+  "Rimbaud: plaque wording and the herring story from London Remembers (the herring is told as a story and hedged in the text); Brussels shooting date 10 July 1873, wrist wound, two year sentence and Mons from memory, not re-checked. The plaque colour is not stated in the text beyond 'not an English Heritage blue plaque'.",
+  "Litvinenko: burial on 7 December 2006 at Highgate West confirmed by Wikipedia and Al Jazeera (headline dated 7 Dec 2006), so 'twenty years ago this month' stands. Inquiry finding that Patrushev and Putin probably approved it: Putin confirmed by NPR/ITV/Al Jazeera headlines; Patrushev named from memory of the report, not read in a snippet. 'Hot teapot' at the Millennium Hotel confirmed by Wikipedia (police statement, Jan 2007).",
+  "Marx: all from memory except nothing read for this story. Check: death 14 March 1883 in Maitland Park Road, funeral 17 March, about eleven mourners (sources vary from nine to eleven or more), Engels's speech in English, Jenny's death in December 1881, 1954 move and 1956 monument by Laurence Bradshaw, the two inscriptions, 1970 bomb damage. Aside says Marx lived in Maitland Park Road from 1875 (he moved to 41 Maitland Park Road in 1875; earlier at Modena Villas, same road). The 1872 Russian Capital and the censors story is told as a story.",
+  "Deutsch: facts from Wikipedia (Arnold Deutsch) only: Vienna chemistry doctorate, UCL psychology from October 1934, about 20 recruited and 29 contacts, recalled September 1937, Donbass story (sources disagree, stated). 'Moves to a flat in the Isokon' date is not given exactly by Wikipedia ('after temporary accommodation'); text says 'a year or so later' after 1934, and 'about thirty' (he was born May 1904, so 30 in 1934). Wikipedia says the flat next door was owned by Agatha Christie, but I did not use that (Christie's own residence is dated to the war years from memory).",
+  "Isokon: building facts (1934, Wells Coates, Jack and Molly Pritchard, Gropius 1934 to 1937, Breuer, Moholy Nagy, Isobar 1937, Christie and Mallowan in the war) are from memory, unchecked. The optional story can be cut if the fact check cannot confirm them.",
+  "Regent's Park: Wikipedia (Deutsch) gives 1 July 1934; the brief says June 1934. Text says 'the first of July 1934, though some give June'. Philby married Litzi Friedmann in February 1934 and Edith Suschitzky had met Deutsch in Vienna: Wikipedia (Deutsch). Philby 'twenty two' (born 1 January 1912) fine. The detail that Edith brought him personally to the park is from the brief; Wikipedia only says she suggested recruiting them. Text states it in the accounts, which differ. The advice to look like a Nazi sympathiser and the codename Sohnchen and first task (spy on his father) from Wikipedia (Deutsch).",
+  "White House: that Lonsdale had a flat in the White House block, Albany Street, and that MI5 kept a watching post next door could not be confirmed by any source I could open (MI5 and Papers Past blocked; Wikipedia pages on Molody and the Portland ring do not mention it). The text states the flat as fact (the brief says so) and hedges the watching post as 'is said to have kept a watching post near this block'. The fact checker should verify both. Other details (7 January 1961, Old Vic and Waterloo Bridge arrest, Krogers at Ruislip, jury under ninety minutes, sentences, 22 April 1964 swap in Berlin, Goleniewski tip, bank box with lighter) from Wikipedia (Molody and Portland spy ring). Wikipedia says Lonsdale was arrested on Waterloo Bridge in one article and at the Old Vic in the other, so the text says 'by the Old Vic, near Waterloo Bridge'.",
+  "Closer: City Road built in the 1750s and 1760s and Wesley's Chapel opened in 1778, Wesley died 1791 and buried behind it: from memory, unchecked. Not the Wenlock Arms, which I could not research in time.",
+  "Asides from memory and unchecked except Nemtsov Place (Camden council press release, 14 November 2022, and Camden New Journal): Agar Town (1866 Midland Railway), the Roundhouse (1847, gin store, International Times launch 15 October 1966 with Pink Floyd), Gospel Oak, Parliament Hill legends, Engels at 122 Regent's Park Road 1870 to 1894 and his ashes off Beachy Head (OSM places 122 Regent's Park Road at 51.5405, -0.1573), Winnie the bear (Harry Colebourn, 1914, at the zoo until 1934), the New River (1613). Coordinates for asides from Nominatim where possible; marx-home and the Haverstock Hill street are approximate and may be more than 250 m from the line.",
+  "Pictures: Karl Marx 001.jpg, Kim Philby 1955.jpg and Konon Molody 1961.jpg confirmed public domain on Commons by search metadata and matched to the earlier downloads by pixel size ratio (the Molody image is only 335 px wide, the largest available). Pentonvilleiso19.jpg (public domain per Commons search) matched to the earlier Pentonville plan download by aspect ratio only. Not used: the Egyptian Hall picture and tmp_hg-regamey.jpg (not a valid image file). No Litvinenko photo (not public domain).",
+  "No pictures for: Rimbaud (royal-college-street-0), Litvinenko (highgate-cemetery-0), Isokon building (isokon-0 and isokon-1), home (home-0), and Casement unless the download succeeded."
+ ]
+}
