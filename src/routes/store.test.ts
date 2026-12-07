@@ -291,7 +291,7 @@ describe("route store", () => {
     expect(r.storage.get("versta:routes")).toBe("{}");
   });
 
-  it("12. a sound the APK lacks lands in the versta-sounds cache under the app's own URL", async () => {
+  it("12. a sound the APK lacks lands in the versta-sounds-2 cache under the app's own URL", async () => {
     const b = await B_V1();
     const r = rig();
     putIndex(r.dev, [b]); putSite(r.dev, b);

@@ -58,11 +58,17 @@ export interface LoopLib {
   load(names: string[]): Promise<void>;
 }
 
-const CACHE = "versta-sounds";
+// Sounds are cached by name, so a sound replaced on the site needs a new cache name. "-2": the ElevenLabs effects.
+export const SOUND_CACHE = "versta-sounds-2";
+const OLD_SOUND_CACHES = ["versta-sounds"];
+let swept = false;
 
 async function fetchBytes(url: string): Promise<ArrayBuffer> {
   let cache: Cache | null = null;
-  try { cache = typeof caches !== "undefined" ? await caches.open(CACHE) : null; } catch { cache = null; }
+  try {
+    if (typeof caches !== "undefined" && !swept) { swept = true; for (const n of OLD_SOUND_CACHES) void caches.delete(n).catch(() => {}); }
+    cache = typeof caches !== "undefined" ? await caches.open(SOUND_CACHE) : null;
+  } catch { cache = null; }
   try {
     const hit = await cache?.match(url);
     if (hit) return await hit.arrayBuffer();

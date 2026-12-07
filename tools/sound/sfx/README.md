@@ -1,5 +1,8 @@
 # Synthesised sounds (sfx-skill)
 
+Since December 2026 the story effects come from ElevenLabs (`tools/sound/elevenlabs_fx.py`); `make.py` now makes only
+the five loops below. The effect designs are kept in `design.py` for reference.
+
 Nine story effects and five soundscape loops have no recording under Versta's licence bar, so they are made by
 synthesis with [sfx-skill](https://github.com/owoevan-dev/sfx-skill) (MIT): oscillators, FM, noise, struck modes,
 bubbles and wind, no recordings and no audio model. Every file is CC0, composed for Versta.

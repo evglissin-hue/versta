@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMixer } from "../../src/audio/mixer";
 import { joinMusicLoop } from "../../src/audio/loops";
 import type { SoundEvent } from "../../src/types";
+import catalogue from "../../src/audio/catalogue.json";
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(() => { vi.useRealTimers(); });
@@ -528,12 +529,13 @@ describe("12. preload, effects and dispose", () => {
 
   it("playEffect writes effect on and off with the catalogue length", async () => {
     const { m, evs } = rig();
+    const len = catalogue.effects["ship-horn"].seconds * 1000;
     m.playEffect("ship-horn", { level: 0.5 });
-    await ms(4900);
+    await ms(len - 100);
     expect(evs("effect").map((e) => e.ev)).toEqual(["on"]);
     await ms(200);
     expect(evs("effect").map((e) => `${e.ev}:${e.src}`)).toEqual(["on:ship-horn", "off:ship-horn"]);
-    expect(evs("effect", "off")[0]!.at - evs("effect", "on")[0]!.at).toBe(5000);
+    expect(evs("effect", "off")[0]!.at - evs("effect", "on")[0]!.at).toBe(len);
   });
 
   it("an effect does not hold the voice", async () => {

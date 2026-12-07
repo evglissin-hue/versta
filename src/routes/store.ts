@@ -21,7 +21,7 @@ const RECORD_KEY = "versta:routes";
 const NEXT_KEY = "versta:routes-next";
 const REMOVED_KEY = "versta:routes-removed";
 const CREDITS_KEY = "versta:site-credits";
-const SOUND_CACHE = "versta-sounds";
+const SOUND_CACHE = "versta-sounds-2"; // keep in step with src/audio/loops.ts
 const CHECK_EVERY_MS = 60_000;
 const INDEX_TIMEOUT_MS = 10_000;
 

@@ -67,180 +67,323 @@
  },
  {
   "file": "sounds/fx/adze.mp3",
-  "title": "WWS Wheelwrightcarvingaspoke.ogg",
-  "author": "Work With Sounds / Museum of Municipal Engineering",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:WWS_Wheelwrightcarvingaspoke.ogg",
-  "cut": "3 s from 98 s"
+  "title": "Adze chopping into an oak beam, a few rhythmic strokes, wood chips falling",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/aero-engine.mp3",
+  "title": "Tiny 1909 aeroplane engine sputtering into life, small propeller buzzing, open field",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/big-bell.mp3",
-  "title": "One stroke of a great bell",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "One stroke of a huge bronze tower bell, deep resonant strike, long ringing decay",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/birdsong.mp3",
+  "title": "Blackbird and robin singing in a quiet London park in the morning",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "5 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/bubbling.mp3",
-  "title": "Oil boiling.ogg",
-  "author": "ezwa",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Oil_boiling.ogg",
-  "cut": "5 s from 1 s"
+  "title": "Large copper vat of thick liquid bubbling and simmering, slow heavy bubbles",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/camera-shutter.mp3",
+  "title": "Old mechanical camera shutter click, then film advance lever wind, close",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "2 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/cell-door.mp3",
+  "title": "Heavy iron prison cell door slammed shut, bolt thrown, echo down a stone corridor",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/chain.mp3",
-  "title": "WWS Wardrobechainloweringandraising.ogg",
-  "author": "Work With Sounds / Technical Museum of Slovenia",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:WWS_Wardrobechainloweringandraising.ogg",
-  "cut": "4 s from 10 s"
+  "title": "Heavy iron anchor chain running out over a wooden deck, rattling links",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/church-bell.mp3",
+  "title": "A parish church bell tolling slowly three times, heard from across a cemetery",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/clock-tick.mp3",
+  "title": "Old mantel clock ticking steadily in a quiet room",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/crates.mp3",
-  "title": "Crates being loaded",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "Wooden crates being stacked on a dockside, heavy thuds and scrapes, dock workers",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/crowd.mp3",
-  "title": "211146 unfa another-crowd.flac",
-  "author": "unfa",
-  "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:211146_unfa_another-crowd.flac",
-  "cut": "6 s from 25 s"
+  "title": "Large angry crowd gathering in a street, murmuring rising to shouts, outdoors, early 1900s",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/distant-cannon.mp3",
-  "title": "A cannon far off",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "A single cannon fired far away, low muffled boom rolling over water, long echo",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/door-knock.mp3",
+  "title": "Three firm knocks on a heavy wooden front door, hallway echo",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/fire-crackle.mp3",
-  "title": "Campfire sound ambience.ogg",
-  "author": "Glaneur de sons",
-  "licence": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg",
-  "cut": "5 s from 17 s, compressed and raised 10 dB"
+  "title": "Timber building fire crackling and roaring, wood popping, close",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "5 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/footsteps.mp3",
+  "title": "Leather shoes walking unhurried on a stone pavement, close",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/hammer.mp3",
-  "title": "WWS Watersmithyforgingwithtwohammers.ogg",
-  "author": "Work With Sounds / Museum of Municipal Engineering",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:WWS_Watersmithyforgingwithtwohammers.ogg",
-  "cut": "3 s from 4 s"
+  "title": "Wooden mallet striking a timber beam, four slow solid blows, shipyard",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/horse-cart.mp3",
+  "title": "Horse and cart trotting fast on a dirt road, hooves and rattling wooden wheels",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "5 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/ice-creak.mp3",
-  "title": "Singing iceberg.oga",
-  "author": "Müller, Christian; Schlindwein, Vera; Eckstaller, Alfons; Miller, Heinz (2005)",
-  "licence": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Singing_iceberg.oga",
-  "cut": "4 s from 159 s"
+  "title": "Sea ice groaning and creaking against a wooden ship's hull, deep slow cracks",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/letter-open.mp3",
+  "title": "Paper envelope torn open, letter pulled out and unfolded, close",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "2 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/morse-key.mp3",
+  "title": "Fast Morse code beeps from a shortwave radio receiver, thin tone over faint hiss",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/newspaper.mp3",
+  "title": "Broadsheet newspaper pages turned and folded, crisp paper rustle",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/oars.mp3",
-  "title": "Oars in the water",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "Wooden oars dipping and pulling through calm river water, slow strokes, rowlocks creaking",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/parrots.mp3",
-  "title": "Parrots in a shop",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "Parrots squawking and chattering in cages inside a small shop",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/pen-scratch.mp3",
+  "title": "Fountain pen nib scratching across paper, writing a few lines, close",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/police-whistle.mp3",
+  "title": "Old brass police whistle blown in two long shrill blasts, outdoors, slightly distant",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/radio-static.mp3",
+  "title": "Old valve radio tuning dial through static and whistles, faint distant voice",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "1 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/rain.mp3",
+  "title": "Steady light rain falling on leaves and a stone path",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "5 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/sail-flap.mp3",
-  "title": "Sails filling, rigging",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "Heavy canvas sails filling with wind, ropes and wooden rigging creaking on a sailing ship",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/ship-horn.mp3",
-  "title": "Fog signal Bremerhaven.ogg",
-  "author": "Tvabutzku1234",
-  "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Fog_signal_Bremerhaven.ogg",
-  "cut": "5 s from 0 s"
+  "title": "Distant ship's foghorn, one long low blast across open water",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "5 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/steam-engine.mp3",
-  "title": "Steam engine.ogg",
-  "author": "aradlaw",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Steam_engine.ogg",
-  "cut": "6 s from 12 s"
+  "title": "Victorian beam steam engine at work, rhythmic pistons, hissing steam, heavy iron, close",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/tankards.mp3",
-  "title": "Tankards and glasses",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "Pewter tankards clinking and set down on a wooden table in an old tavern, muffled chatter",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/teacup.mp3",
+  "title": "China teacup set down on a saucer, teaspoon stirring, quiet hotel bar",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/telegraph.mp3",
-  "title": "WWS Teleprintertyping.ogg",
-  "author": "Work With Sounds / Konrad Gutkowski",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:WWS_Teleprintertyping.ogg",
-  "cut": "4 s from 62 s"
+  "title": "Brass telegraph key tapping Morse code, sharp mechanical clicks, quiet office",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/tram-bell.mp3",
+  "title": "Old electric tramcar foot gong clanging twice, metallic ding ding",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "3 s of a take from eleven_text_to_sound_v3"
+ },
+ {
+  "file": "sounds/fx/typewriter.mp3",
+  "title": "Old manual typewriter typing a short line, carriage bell and return, quiet office",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/waders.mp3",
-  "title": "Wading birds on the mud",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "Curlews and redshanks calling over a tidal mudflat, open estuary",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "5 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/water-flow.mp3",
-  "title": "Water rushing underground",
-  "author": "Composed for Versta",
-  "licence": "CC0",
-  "source": "tools/sound/sfx/design.py",
-  "cut": "Rendered offline by tools/sound/sfx/make.py",
-  "note": "Made with sfx-skill (MIT) from synthesis."
+  "title": "Water rushing through an underground brick sewer tunnel, echoing",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/water-lap.mp3",
-  "title": "WWS Smallwaves.ogg",
-  "author": "Work With Sounds / Torsten Nilsson",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:WWS_Smallwaves.ogg",
-  "cut": "4 s from 23 s, compressed and raised 10 dB"
+  "title": "River water lapping gently against wooden pilings under a jetty, close",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "4 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/fx/water-wheel.mp3",
-  "title": "WWS Horizontalwaterwheel.ogg",
-  "author": "Work With Sounds / Konrad Gutkowski",
-  "licence": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:WWS_Horizontalwaterwheel.ogg",
-  "cut": "6 s from 3 s"
+  "title": "Wooden water wheel turning slowly, splashing water, creaking axle",
+  "author": "ElevenLabs Sound Effects, generated for Versta",
+  "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+  "source": "https://elevenlabs.io/sound-effects",
+  "cut": "6 s of a take from eleven_text_to_sound_v3"
  },
  {
   "file": "sounds/gulls.mp3",

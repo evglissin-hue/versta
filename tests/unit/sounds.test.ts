@@ -69,7 +69,8 @@ describe("sound library", () => {
     expect(files.filter((f) => counts.get(f) !== 1)).toEqual([]);
     expect([...counts.keys()].filter((f) => !files.includes(f) && !f.startsWith("sounds/music/"))).toEqual([]);
     for (const c of credits) {
-      expect(c.licence, c.file).toMatch(/^(CC0|Public domain|CC BY \d)/i);
+      // effects generated with ElevenLabs on a paid plan may be used commercially without attribution
+      expect(c.licence, c.file).toMatch(/^(CC0|Public domain|CC BY \d|Generated with ElevenLabs on a paid plan)/i);
       expect(c.licence, c.file).not.toMatch(/SA|NC|ND|GFDL/i);
       expect(c.author.length, c.file).toBeGreaterThan(0);
       // recordings link to their page; what was composed for Versta names the script that makes it
@@ -78,12 +79,13 @@ describe("sound library", () => {
     }
   });
 
-  it("stays inside the size budget (8.5 MB, music and task 17 signals excluded)", () => {
+  // raised from 8.5 MB in iteration 8 for the 40 ElevenLabs effects
+  it("stays inside the size budget (9.5 MB, music and task 17 signals excluded)", () => {
     const skip = (p: string): boolean => {
       const rel = relative(SOUNDS, p).split("\\").join("/");
       return rel.startsWith("music/") || ["signals/arrive.mp3", "signals/close.mp3", "signals/finish.mp3"].includes(rel);
     };
     const total = mp3s(SOUNDS).filter((p) => !skip(p)).reduce((a, p) => a + statSync(p).size, 0);
-    expect(total).toBeLessThanOrEqual(8.5 * 1024 * 1024);
+    expect(total).toBeLessThanOrEqual(9.5 * 1024 * 1024);
   });
 });

@@ -156,8 +156,8 @@ export const LOOP_LEVEL = 1.6;
  * Recipes: a steady base and one or two texture layers, recorded where a recording exists (docs/sound-credits.md),
  * generated (`gen`) where none does or while it loads. A sparse one-shot layer (S) plays an effect now and then and
  * sits at least 6 dB under the base. Rigging, cobbles, the foot tunnel, wading birds and the dockyard have no recording
- * under the licence bar: their loops are synthesised with sfx-skill (tools/sound/sfx/), as are the nine effects that
- * had no recording.
+ * under the licence bar: their loops are synthesised with sfx-skill (tools/sound/sfx/). The one-shot effects are
+ * generated with ElevenLabs (tools/sound/elevenlabs_fx.py).
  */
 export const RECIPES: Record<string, Part[]> = {
   river: [R("water", 1, (x, s) => L.water(x, s, 0.8)), R("gulls2", 0.45, (x, s) => L.gulls(x, s, 0.8), 0.25), R("wind", 0.2, (x, s) => L.wind(x, s, 0.2), -0.2), S("ship-horn", [50, 100], 0.4)],

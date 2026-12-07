@@ -1,0 +1,288 @@
+{
+ "model": "eleven_text_to_sound_v3",
+ "flow": "ElevenLabs flow 'Versta sound effects' (hWtTksMlgZUpl2RquGQ3)",
+ "licence": "Generated with ElevenLabs on a paid plan, which allows commercial use; no attribution required",
+ "source": "https://elevenlabs.io/sound-effects",
+ "effects": [
+  {
+   "name": "ship-horn",
+   "label": "Ship's horn, distant",
+   "seconds": 5.0,
+   "node": "TmYQvBwjstxTTxZ8frHm",
+   "prompt": "Distant ship's foghorn, one long low blast across open water"
+  },
+  {
+   "name": "steam-engine",
+   "label": "Steam engine at work",
+   "seconds": 6.0,
+   "node": "eLa1R49gtSjba5gwZOEp",
+   "prompt": "Victorian beam steam engine at work, rhythmic pistons, hissing steam, heavy iron, close"
+  },
+  {
+   "name": "sail-flap",
+   "label": "Sails filling, rigging",
+   "seconds": 4.5,
+   "node": "GXkE41E74Ul7P7PrIJRt",
+   "prompt": "Heavy canvas sails filling with wind, ropes and wooden rigging creaking on a sailing ship"
+  },
+  {
+   "name": "ice-creak",
+   "label": "Sea ice creaking",
+   "seconds": 4.5,
+   "node": "Vgcu0rSM3pyuBQBHkOoG",
+   "prompt": "Sea ice groaning and creaking against a wooden ship's hull, deep slow cracks"
+  },
+  {
+   "name": "hammer",
+   "label": "Shipwright's mallet on timber",
+   "seconds": 3.5,
+   "node": "y807BjwAaICAnflOEd5r",
+   "prompt": "Wooden mallet striking a timber beam, four slow solid blows, shipyard"
+  },
+  {
+   "name": "adze",
+   "label": "Adze cutting timber",
+   "seconds": 3.5,
+   "node": "6JxB40pKOy8cMFIiLUYk",
+   "prompt": "Adze chopping into an oak beam, a few rhythmic strokes, wood chips falling"
+  },
+  {
+   "name": "tankards",
+   "label": "Tankards and glasses",
+   "seconds": 3.5,
+   "node": "f0nee1fROmaOWFChRDcy",
+   "prompt": "Pewter tankards clinking and set down on a wooden table in an old tavern, muffled chatter"
+  },
+  {
+   "name": "oars",
+   "label": "Oars in the water",
+   "seconds": 4.0,
+   "node": "pyutdio86imldYZqkWbi",
+   "prompt": "Wooden oars dipping and pulling through calm river water, slow strokes, rowlocks creaking"
+  },
+  {
+   "name": "distant-cannon",
+   "label": "A cannon far off",
+   "seconds": 5.5,
+   "node": "8ES9DZvTcMxT31S73tpE",
+   "prompt": "A single cannon fired far away, low muffled boom rolling over water, long echo"
+  },
+  {
+   "name": "chain",
+   "label": "Heavy chain running",
+   "seconds": 4.0,
+   "node": "wgn34k5I4JNVs2jkaaPU",
+   "prompt": "Heavy iron anchor chain running out over a wooden deck, rattling links"
+  },
+  {
+   "name": "water-lap",
+   "label": "Water slapping timbers",
+   "seconds": 4.5,
+   "node": "dxZvjsAjZ7fMtGv5uE3s",
+   "prompt": "River water lapping gently against wooden pilings under a jetty, close"
+  },
+  {
+   "name": "crowd",
+   "label": "A crowd gathering",
+   "seconds": 6.0,
+   "node": "ZmXj1HqBm7xIkx7nyjj8",
+   "prompt": "Large angry crowd gathering in a street, murmuring rising to shouts, outdoors, early 1900s"
+  },
+  {
+   "name": "parrots",
+   "label": "Parrots in a shop",
+   "seconds": 4.5,
+   "node": "PsRsquwfFlSXObK4tQwX",
+   "prompt": "Parrots squawking and chattering in cages inside a small shop"
+  },
+  {
+   "name": "big-bell",
+   "label": "One stroke of a great bell",
+   "seconds": 6.0,
+   "node": "2kSzeKqIa11TiuB1HG5R",
+   "prompt": "One stroke of a huge bronze tower bell, deep resonant strike, long ringing decay"
+  },
+  {
+   "name": "fire-crackle",
+   "label": "Fire crackling",
+   "seconds": 5.0,
+   "node": "PyGcxHLVxNTMFdEzisBu",
+   "prompt": "Timber building fire crackling and roaring, wood popping, close"
+  },
+  {
+   "name": "telegraph",
+   "label": "Telegraph key",
+   "seconds": 4.0,
+   "node": "wzqDuKnMIBk53GB5PcpA",
+   "prompt": "Brass telegraph key tapping Morse code, sharp mechanical clicks, quiet office"
+  },
+  {
+   "name": "crates",
+   "label": "Crates being loaded",
+   "seconds": 3.5,
+   "node": "rY34vsWrZfeFjKZAsnkO",
+   "prompt": "Wooden crates being stacked on a dockside, heavy thuds and scrapes, dock workers"
+  },
+  {
+   "name": "waders",
+   "label": "Wading birds on the mud",
+   "seconds": 5.0,
+   "node": "ye9OazAi0q0qvnb04eG2",
+   "prompt": "Curlews and redshanks calling over a tidal mudflat, open estuary"
+  },
+  {
+   "name": "water-wheel",
+   "label": "Water wheel turning",
+   "seconds": 6.0,
+   "node": "lvIKy96CVdwysO4tEAAg",
+   "prompt": "Wooden water wheel turning slowly, splashing water, creaking axle"
+  },
+  {
+   "name": "bubbling",
+   "label": "A vat bubbling",
+   "seconds": 4.5,
+   "node": "GvDSt4QdBDJsmFNmmL8n",
+   "prompt": "Large copper vat of thick liquid bubbling and simmering, slow heavy bubbles"
+  },
+  {
+   "name": "water-flow",
+   "label": "Water rushing underground",
+   "seconds": 6.5,
+   "node": "4qkiAomFbCKpjAS4beak",
+   "prompt": "Water rushing through an underground brick sewer tunnel, echoing"
+  },
+  {
+   "name": "typewriter",
+   "label": "A typewriter",
+   "seconds": 4.0,
+   "node": "5bcvRKVmiyoIv80U1SFg",
+   "prompt": "Old manual typewriter typing a short line, carriage bell and return, quiet office"
+  },
+  {
+   "name": "morse-key",
+   "label": "Morse on the radio",
+   "seconds": 4.0,
+   "node": "Qr3B2n0DOtKa1xLDMqrZ",
+   "prompt": "Fast Morse code beeps from a shortwave radio receiver, thin tone over faint hiss"
+  },
+  {
+   "name": "radio-static",
+   "label": "A radio being tuned",
+   "seconds": 4.5,
+   "node": "GTrJIxthgdJPhj0sJP2w",
+   "prompt": "Old valve radio tuning dial through static and whistles, faint distant voice"
+  },
+  {
+   "name": "footsteps",
+   "label": "Footsteps on stone",
+   "seconds": 4.0,
+   "node": "0uYSqu6p2sztYoR3UWPw",
+   "prompt": "Leather shoes walking unhurried on a stone pavement, close"
+  },
+  {
+   "name": "door-knock",
+   "label": "A knock at the door",
+   "seconds": 3.0,
+   "node": "T9MlupQ9kNy9cGFJpJzc",
+   "prompt": "Three firm knocks on a heavy wooden front door, hallway echo"
+  },
+  {
+   "name": "clock-tick",
+   "label": "A clock ticking",
+   "seconds": 4.0,
+   "node": "1C6BWOjvMBPNpowyABAc",
+   "prompt": "Old mantel clock ticking steadily in a quiet room"
+  },
+  {
+   "name": "church-bell",
+   "label": "A church bell tolling",
+   "seconds": 6.5,
+   "node": "rW6Ro2A3WQjmOy9LJY2e",
+   "prompt": "A parish church bell tolling slowly three times, heard from across a cemetery"
+  },
+  {
+   "name": "birdsong",
+   "label": "Birdsong in a park",
+   "seconds": 5.0,
+   "node": "hNt2kFKu9B1oHyl3UGgR",
+   "prompt": "Blackbird and robin singing in a quiet London park in the morning"
+  },
+  {
+   "name": "rain",
+   "label": "Rain falling",
+   "seconds": 5.0,
+   "node": "tix0hbtxHPm1wzhA43Ge",
+   "prompt": "Steady light rain falling on leaves and a stone path"
+  },
+  {
+   "name": "teacup",
+   "label": "A teacup on a saucer",
+   "seconds": 3.0,
+   "node": "5xfE4FkNSvENznoLOa0T",
+   "prompt": "China teacup set down on a saucer, teaspoon stirring, quiet hotel bar"
+  },
+  {
+   "name": "camera-shutter",
+   "label": "A camera shutter",
+   "seconds": 2.5,
+   "node": "5KTCIcQs42x0oR8KxKUj",
+   "prompt": "Old mechanical camera shutter click, then film advance lever wind, close"
+  },
+  {
+   "name": "pen-scratch",
+   "label": "A pen on paper",
+   "seconds": 4.0,
+   "node": "mmwhKTwRftPaTabWQBMt",
+   "prompt": "Fountain pen nib scratching across paper, writing a few lines, close"
+  },
+  {
+   "name": "letter-open",
+   "label": "A letter opened",
+   "seconds": 3.0,
+   "node": "duYUNyCNjOirJjKdZrlT",
+   "prompt": "Paper envelope torn open, letter pulled out and unfolded, close"
+  },
+  {
+   "name": "cell-door",
+   "label": "A cell door shutting",
+   "seconds": 4.0,
+   "node": "fUEV9btQrB5DZxzWx5h8",
+   "prompt": "Heavy iron prison cell door slammed shut, bolt thrown, echo down a stone corridor"
+  },
+  {
+   "name": "newspaper",
+   "label": "A newspaper",
+   "seconds": 3.0,
+   "node": "mETE6axTH8oFhk5p56kM",
+   "prompt": "Broadsheet newspaper pages turned and folded, crisp paper rustle"
+  },
+  {
+   "name": "police-whistle",
+   "label": "A police whistle",
+   "seconds": 4.0,
+   "node": "6AL1b05h3Cwj8LT1anAF",
+   "prompt": "Old brass police whistle blown in two long shrill blasts, outdoors, slightly distant"
+  },
+  {
+   "name": "tram-bell",
+   "label": "A tram's bell",
+   "seconds": 3.0,
+   "node": "i0Xa1xulcHFrAa2pMKmA",
+   "prompt": "Old electric tramcar foot gong clanging twice, metallic ding ding"
+  },
+  {
+   "name": "aero-engine",
+   "label": "An early aero engine",
+   "seconds": 6.0,
+   "node": "rYFRS4brGefUvYs02kUE",
+   "prompt": "Tiny 1909 aeroplane engine sputtering into life, small propeller buzzing, open field"
+  },
+  {
+   "name": "horse-cart",
+   "label": "A horse and cart",
+   "seconds": 5.0,
+   "node": "fRWBbex6g8PkFIFV7qmd",
+   "prompt": "Horse and cart trotting fast on a dirt road, hooves and rattling wooden wheels"
+  }
+ ]
+}

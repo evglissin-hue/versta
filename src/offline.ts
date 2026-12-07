@@ -14,7 +14,7 @@ const GLYPH_RANGES = ["0-255", "256-511"];
 const PACK_CACHE = "versta-packs";
 const TILE_CACHE = "versta-tiles";
 /** The cache the loop library reads (src/audio/loops.ts). */
-const SOUND_CACHE = "versta-sounds";
+const SOUND_CACHE = "versta-sounds-2"; // keep in step with src/audio/loops.ts
 const TEMPLATE_KEY = "versta:tileTemplate";
 const META_PREFIX = "versta:offline:";
 const MIN_ZOOM = 11;

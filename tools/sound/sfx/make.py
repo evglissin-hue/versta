@@ -24,11 +24,9 @@ from build_sounds import KIND, decode, measure_lufs, SR  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-# sfx-skill id -> (kind, Versta name)
+# sfx-skill id -> (kind, Versta name). The story effects it used to make now come from ElevenLabs
+# (tools/sound/elevenlabs_fx.py); their designs stay in design.py but are no longer rendered over them.
 OUTPUTS = {
-    "sail_flap": ("fx", "sail-flap"), "tankards": ("fx", "tankards"), "oars": ("fx", "oars"),
-    "distant_cannon": ("fx", "distant-cannon"), "parrots": ("fx", "parrots"), "big_bell": ("fx", "big-bell"),
-    "crates": ("fx", "crates"), "waders": ("fx", "waders"), "water_flow": ("fx", "water-flow"),
     "rigging": ("loop", "rigging"), "cobbles": ("loop", "cobbles"), "tunnel": ("loop", "tunnel"),
     "waders_loop": ("loop", "waders"), "dockyard": ("loop", "dockyard"),
 }

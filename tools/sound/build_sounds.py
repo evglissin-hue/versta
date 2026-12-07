@@ -350,7 +350,9 @@ def credits() -> None:
     music = [e for e in entries if e["file"].startswith("sounds/music/")]
     header = """# Sound credits
 
-Every recorded sound in `public/sounds/` comes from Wikimedia Commons or a free soundfont. Licences are CC0, public
+The story effects in `public/sounds/fx/` are generated with ElevenLabs Sound Effects (see
+`tools/sound/elevenlabs_fx.py` and `tools/sound/elevenlabs-fx.json`). Every other recorded sound in `public/sounds/`
+comes from Wikimedia Commons or a free soundfont. Licences are CC0, public
 domain or CC BY (attribution given below and in the app). Nothing under CC BY-SA, NC, ND or GFDL is used. Licence
 strings and authors are as Commons showed them when the files were fetched.
 
