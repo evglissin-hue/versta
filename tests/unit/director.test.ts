@@ -258,9 +258,25 @@ describe("skip and stopAll", () => {
     r.d.skip();
     expect(last(r)).toBeNull();
     expect(r.mixer.voiceBusy).toBe(false);
-    // the bed lingers after the last story, then fades
+    // the rider closed it: the bed fades at once instead of lingering (7 Dec 2026: sound went on after a close)
+    expect(r.mixer.bed).toBeNull();
+    await ms(2000);
+    const close = r.mixer.timeline.find((e) => e.ch === "signal" && e.src === "close")!.at;
+    const bedOff = r.mixer.timeline.filter((e) => (e.ch === "ambience" || e.ch === "music") && e.ev === "off");
+    expect(bedOff.map((e) => e.src).sort()).toEqual(["russia", "yard"]);
+    for (const e of bedOff) expect(e.at - close).toBeLessThanOrEqual(1600);
+  });
+
+  it("a story that ends by itself still lets the bed linger, then fade", async () => {
+    const r = rig();
+    r.d.playStory(DEPTFORD, "peter-the-great-1");
+    await ms(5000);
+    r.d.skip(); // on to peter-the-great-0, which then ends by itself
+    const dur = pack.stops[DEPTFORD]!.stories[0]!.audio!.dur;
+    await ms(dur * 1000 + 12_000);
+    expect(last(r)).toBeNull();
     expect(r.mixer.bed).not.toBeNull();
-    await ms(21_000);
+    await ms(30_000);
     expect(r.mixer.bed).toBeNull();
   });
 
@@ -938,6 +954,36 @@ describe("effects timed to the text", () => {
     expect(fx(r).map((e) => e.src)).toEqual(["hammer"]);
   });
 
+  const sounding = (r: Rig) => {
+    const on = r.mixer.timeline.filter((e) => e.ch === "effect" && e.ev === "on").length;
+    return on - r.mixer.timeline.filter((e) => e.ch === "effect" && e.ev === "off").length;
+  };
+
+  it("closing the story silences its effect within half a second (7 Dec 2026)", async () => {
+    const r = rig({}, withSfx);
+    r.d.playStory(DEPTFORD, storyId);
+    await ms(places[0]! * 1000 + 600);
+    expect(sounding(r)).toBe(1);
+    r.d.skip();
+    await ms(500);
+    expect(sounding(r)).toBe(0);
+  });
+
+  it("a pause silences the effect too, and a stopAll", async () => {
+    const r = rig({}, withSfx);
+    r.d.playStory(DEPTFORD, storyId);
+    await ms(places[0]! * 1000 + 600);
+    r.d.togglePause();
+    await ms(500);
+    expect(sounding(r)).toBe(0);
+    const q = rig({}, withSfx);
+    q.d.playStory(DEPTFORD, storyId);
+    await ms(places[0]! * 1000 + 600);
+    q.d.stopAll();
+    await ms(500);
+    expect(sounding(q)).toBe(0);
+  });
+
   it("read by tapping: an effect fires when its paragraph appears", () => {
     const r = rig({ storyVoice: false }, withSfx);
     r.d.playStory(DEPTFORD, storyId);
@@ -996,5 +1042,96 @@ describe("prefetch", () => {
     const quiet = pack.cues.find((c) => c.quiet)!;
     r.d.handle([], nav({ nextCue: quiet, toCue: 300 }));
     expect(r.mixer.preloaded).not.toContain(quiet.audio);
+  });
+});
+
+describe("tapping through a story", () => {
+  const storyId = "peter-the-great-0";
+  const withSfx: Pack = (() => {
+    const copy = structuredClone(pack);
+    copy.stops[DEPTFORD]!.stories[0]!.sfx = [{ para: 2, name: "hammer" }];
+    return copy;
+  })();
+  const story = withSfx.stops[DEPTFORD]!.stories[0]!;
+  const marks = story.audio!.marks;
+  const para = (r: Rig) => { const n = last(r); return n?.kind === "story" ? n.para : -1; };
+  const fxOn = (r: Rig) => r.mixer.timeline.filter((e) => e.ch === "effect" && e.ev === "on").map((e) => e.src);
+
+  it("a tap on the right goes to the next paragraph and the voice goes with it", async () => {
+    const r = rig({}, withSfx);
+    r.d.playStory(DEPTFORD, storyId);
+    await ms(2000);
+    expect(para(r)).toBe(0);
+    r.d.stepParagraph!(1);
+    expect(para(r)).toBe(1);
+    await ms(1000);
+    // the playhead is in paragraph 1 now, not still in 0
+    expect(para(r)).toBe(1);
+    r.d.stepParagraph!(1);
+    expect(para(r)).toBe(2);
+    // landing on a paragraph plays its effect
+    await ms(100);
+    expect(fxOn(r)).toEqual(["hammer"]);
+    expect(whats(r)).toContain("story_step:peter-the-great-0:1>2");
+  });
+
+  it("a tap on the left early in a paragraph goes to the one before, later to its start", async () => {
+    const r = rig({}, withSfx);
+    r.d.playStory(DEPTFORD, storyId);
+    await ms(1000);
+    r.d.stepParagraph!(1);
+    r.d.stepParagraph!(1);
+    await ms(1000);
+    r.d.stepParagraph!(-1);
+    expect(para(r)).toBe(1);
+    await ms(6000);
+    expect(para(r)).toBe(1);
+    r.d.stepParagraph!(-1);
+    expect(para(r)).toBe(1);
+    expect(whats(r).filter((w) => w.startsWith("story_step")).at(-1)).toBe("story_step:peter-the-great-0:1>1");
+    // the first paragraph has nothing before it
+    r.d.stepParagraph!(-1);
+    r.d.stepParagraph!(-1);
+    expect(para(r)).toBe(0);
+  });
+
+  it("going back past an effect lets it sound again; going forward past it does not play it late", async () => {
+    const r = rig({}, withSfx);
+    r.d.playStory(DEPTFORD, storyId);
+    await ms(1000);
+    r.d.stepParagraph!(1);
+    r.d.stepParagraph!(1);
+    r.d.stepParagraph!(1);
+    await ms(1000);
+    expect(fxOn(r)).toEqual(["hammer"]);
+    r.d.stepParagraph!(-1);
+    expect(para(r)).toBe(2);
+    await ms(100);
+    expect(fxOn(r)).toEqual(["hammer", "hammer"]);
+    expect(marks.length).toBe(story.paras.length);
+  });
+
+  it("a tap on the right in the last paragraph moves on, as Next story does", async () => {
+    const r = rig();
+    r.d.playStop(DEPTFORD);
+    await ms(1000);
+    const n = pack.stops[DEPTFORD]!.stories[0]!.paras.length;
+    for (let i = 0; i < n - 1; i++) r.d.stepParagraph!(1);
+    expect(para(r)).toBe(n - 1);
+    r.d.stepParagraph!(1);
+    const now = last(r);
+    expect(now?.kind === "story" && now.story.id).toBe("peter-the-great-1");
+    expect(whats(r)).toContain("story_stopped:peter-the-great-0:skip");
+  });
+
+  it("read by tapping (no voice): taps step through the text both ways", () => {
+    const r = rig({ storyVoice: false }, withSfx);
+    r.d.playStory(DEPTFORD, storyId);
+    r.d.stepParagraph!(1);
+    r.d.stepParagraph!(1);
+    expect(para(r)).toBe(2);
+    expect(fxOn(r)).toEqual(["hammer"]);
+    r.d.stepParagraph!(-1);
+    expect(para(r)).toBe(1);
   });
 });

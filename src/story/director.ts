@@ -17,6 +17,11 @@ const ARRIVAL_BED_SECONDS = 30;
 /** Riding away from a stop: the bed fades over this long. */
 const LEAVE_FADE = 4;
 const STOP_ALL_FADE = 1;
+/** A story the rider closes or skips: its effects stop this fast, and with no story after it the bed fades this fast. */
+const EFFECT_CUT_FADE = 0.3;
+const USER_CLOSE_FADE = 1.5;
+/** Tapping back within this many seconds of a paragraph's start goes to the paragraph before; later, to its start. */
+const RESTART_PARA_SECONDS = 3;
 /** An effect fires this long before the paragraph it leads into. */
 const EFFECT_LEAD_SECONDS = 1.2;
 /**
@@ -226,6 +231,7 @@ export function createDirector(deps: DirectorDeps): Director {
     asidePending = false;
     asideHandle = null;
     mixer.stopVoice();
+    mixer.stopEffects?.(EFFECT_CUT_FADE);
     endAsideBed(ASIDE_BED_FADE);
   }
 
@@ -254,7 +260,7 @@ export function createDirector(deps: DirectorDeps): Director {
       onTime: (t) => {
         if (my !== token || current !== now) return;
         playhead = t;
-        checkEffects(now, t);
+        if (!now.paused) checkEffects(now, t);
         const p = paraAt(audio.marks, t);
         if (p !== now.para) { now.para = p; emit(); }
       },
@@ -283,8 +289,11 @@ export function createDirector(deps: DirectorDeps): Director {
     gapTimer = setTimeout(() => { gapTimer = undefined; if (my === token) advance(); }, END_GAP_MS / scale);
   }
 
-  /** Start the next queued story, or close the story view. */
-  function advance(): void {
+  /**
+   * Start the next queued story, or close the story view. `byUser`: the rider closed the story, so the bed fades at
+   * once instead of lingering.
+   */
+  function advance(byUser = false): void {
     clearTimeout(gapTimer);
     gapTimer = undefined;
     const next = queue.shift();
@@ -297,7 +306,8 @@ export function createDirector(deps: DirectorDeps): Director {
       // at the last stop the finish flourish closes the ride in place of the close signal
       if (deps.settings().ambience) signal(finishAfterStories ? "finish" : "close");
       finishAfterStories = false;
-      startLinger();
+      if (byUser) stopBed(USER_CLOSE_FADE);
+      else startLinger();
     }
   }
 
@@ -559,7 +569,7 @@ export function createDirector(deps: DirectorDeps): Director {
     togglePause(): void {
       if (!current || current.manual || current.ended) return;
       current.paused = !current.paused;
-      if (current.paused) mixer.pauseVoice(); else mixer.resumeVoice();
+      if (current.paused) { mixer.pauseVoice(); mixer.stopEffects?.(EFFECT_CUT_FADE); } else mixer.resumeVoice();
       emit();
     },
 
@@ -596,7 +606,40 @@ export function createDirector(deps: DirectorDeps): Director {
         token++;
         mixer.stopVoice();
       }
-      advance();
+      mixer.stopEffects?.(EFFECT_CUT_FADE);
+      advance(true);
+    },
+
+    stepParagraph(dir: 1 | -1): void {
+      const now = current;
+      if (!now || now.ended) return;
+      const last = now.story.paras.length - 1;
+      if (dir > 0 && now.para >= last) { api.skip(); return; }
+      const list = now.story.sfx ?? [];
+      const audio = now.manual ? undefined : now.story.audio;
+      let to: number;
+      if (dir > 0) to = now.para + 1;
+      else if (audio && playhead - (audio.marks[now.para] ?? 0) > RESTART_PARA_SECONDS) to = now.para;
+      else to = Math.max(0, now.para - 1);
+      mixer.stopEffects?.(EFFECT_CUT_FADE);
+      // the effects of the paragraph landed on, and of every one after it, sound again; those before stay quiet
+      for (let i = 0; i < list.length; i++) {
+        if (list[i]!.para >= to) now.fired.delete(i); else now.fired.add(i);
+      }
+      log("story_step", now.story.id, `${now.para}>${to}`);
+      if (!audio) {
+        now.para = to;
+        fireParaEffects(now);
+        emit();
+        return;
+      }
+      const at = Math.max(0, audio.marks[to] ?? 0);
+      now.para = to;
+      if (mixer.seekVoiceTo) mixer.seekVoiceTo(at);
+      else mixer.seekVoice?.(at - playhead);
+      playhead = at;
+      if (!now.paused) checkEffects(now, at);
+      emit();
     },
 
     stopAll(): void {

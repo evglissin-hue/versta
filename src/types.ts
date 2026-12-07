@@ -514,6 +514,8 @@ export interface Mixer {
   signal(name: SignalName): Promise<void>;
   /** A one-shot effect (src/audio/catalogue.json) on the bed bus, carved by the pocket like the rest of the bed. */
   playEffect(name: string, opts?: { level?: number }): void;
+  /** Fade out every story effect still sounding (and drop any still loading). The bed is not touched. */
+  stopEffects?(fadeSeconds?: number): void;
   /**
    * The bed under a story: a soundscape (recipe name) and a music theme (catalogue name), either may be null.
    * A layer that is already playing keeps playing; a changed layer crossfades over about 2.5 s; a new bed fades in
@@ -534,6 +536,8 @@ export interface Mixer {
    * last break at or before the target when the clip has breaks. Does nothing when no voice clip is loaded.
    */
   seekVoice?(deltaSeconds: number): void;
+  /** Move the voice to exactly `seconds` into its clip (no snapping to a break): a jump to a paragraph mark. */
+  seekVoiceTo?(seconds: number): void;
   /** Scale the soundscape and music: 1 is the designed balance. */
   setBedLevel?(level: number): void;
   /** Stop everything and release the audio context (the Sound check screen makes and drops its own mixer). */
@@ -575,7 +579,7 @@ export interface DirectorDeps {
 export interface DirectorLogEntry {
   at: number;
   what:
-    | "cue_spoken" | "cue_shown" | "arrive" | "story_start" | "story_end" | "story_stopped"
+    | "cue_spoken" | "cue_shown" | "arrive" | "story_start" | "story_end" | "story_stopped" | "story_step"
     | "aside_played" | "aside_skipped" | "off_route" | "back_on_route" | "detour" | "detour_turn" | "wrong_way" | "finished"
     /** A timed effect fired: id is the story id, reason is "<para>:<effect name>". */
     | "effect"
@@ -607,5 +611,10 @@ export interface Director {
   markHeard?(ids: string[]): void;
   /** Go back in the story or aside that is playing ("what did he just say?"). */
   rewind?(seconds: number): void;
+  /**
+   * A tap on the story screen. Forward: the next paragraph, or after the last one the next story (as skip). Back: the
+   * start of this paragraph, or the paragraph before when this one has only just begun.
+   */
+  stepParagraph?(dir: 1 | -1): void;
   dispose(): void;
 }

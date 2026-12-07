@@ -390,6 +390,18 @@ describe("the rider's pause, seek and stop", () => {
     expect(Math.abs(evs("voice", "on")[2]!.pos! - 10.05)).toBeLessThanOrEqual(0.05);
   });
 
+  it("8b. seekVoiceTo lands exactly where it is told, even with breaks just before it", async () => {
+    const a = rig();
+    a.m.playVoice("v.mp3", { estimatedSeconds: 60, breaks: BREAKS });
+    await ms(34_000);
+    a.m.seekVoiceTo!(19);
+    await ms(400);
+    expect(Math.abs(a.evs("voice", "on")[1]!.pos! - 19)).toBeLessThanOrEqual(0.05);
+    a.m.seekVoiceTo!(45);
+    await ms(400);
+    expect(Math.abs(a.evs("voice", "on")[2]!.pos! - 45)).toBeLessThanOrEqual(0.05);
+  });
+
   it("8. seekVoice(-15) lands on a break minus 0.25 with breaks, on position - 15 without", async () => {
     const a = rig();
     a.m.playVoice("v.mp3", { estimatedSeconds: 60, breaks: BREAKS });
@@ -536,6 +548,18 @@ describe("12. preload, effects and dispose", () => {
     await ms(200);
     expect(evs("effect").map((e) => `${e.ev}:${e.src}`)).toEqual(["on:ship-horn", "off:ship-horn"]);
     expect(evs("effect", "off")[0]!.at - evs("effect", "on")[0]!.at).toBe(len);
+  });
+
+  it("stopEffects ends a sounding effect after its short fade, and nothing else", async () => {
+    const { m, evs } = rig();
+    m.playEffect("ship-horn");
+    await ms(1000);
+    m.stopEffects!(0.3);
+    await ms(300);
+    expect(evs("effect").map((e) => e.ev)).toEqual(["on", "off"]);
+    expect(evs("effect", "off")[0]!.at - evs("effect", "on")[0]!.at).toBe(1300);
+    await ms(10_000);
+    expect(evs("effect")).toHaveLength(2);
   });
 
   it("an effect does not hold the voice", async () => {

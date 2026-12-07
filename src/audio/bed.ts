@@ -42,6 +42,8 @@ export interface Bed {
   stop(fadeSeconds: number): void;
   /** One-shot effect on the bed bus. `level` scales EFFECT_LEVEL. Dropped when it is not decoded within 0.5 s. */
   effect(name: string, level: number): void;
+  /** Fade out every effect still sounding over `fadeSeconds`, and drop any still loading. */
+  stopEffects(fadeSeconds: number): void;
   /** Two soft clicks on the nav bus. */
   tick(): void;
   /** Scale the soundscape and music. Remembered across beds and until the graph exists. */
@@ -67,6 +69,10 @@ export function createBed(hooks: BedHooks): Bed {
   const layers: Record<LayerKind, Layer | null> = { ambience: null, music: null };
   const tokens: Record<LayerKind, number> = { ambience: 0, music: 0 };
   const timers = new Set<ReturnType<typeof setTimeout>>();
+  /** Story effects now sounding, so a closed story can silence them. */
+  const sounding = new Set<{ src: AudioBufferSourceNode; gn: GainNode }>();
+  /** Bumped by stopEffects: an effect still decoding from before it does not start. */
+  let fxGen = 0;
 
   const later = (ms: number, fn: () => void): void => {
     const t = setTimeout(() => { timers.delete(t); fn(); }, ms);
@@ -167,15 +173,18 @@ export function createBed(hooks: BedHooks): Bed {
     effect(name, lvl) {
       if (!ensure() || !g || !loops) return;
       const x = g.synth, lib = loops, key = `fx/${name}`;
+      const gen = fxGen;
       const play = (buf: AudioBuffer): void => {
-        if (disposed || !g) return;
+        if (disposed || !g || gen !== fxGen) return;
         const src = x.ctx.createBufferSource();
         const gn = x.ctx.createGain();
         gn.gain.value = EFFECT_LEVEL * Math.max(0, lvl);
         src.buffer = buf;
         src.connect(gn);
         gn.connect(x.bed);
-        src.onended = () => { try { gn.disconnect(); } catch {} hooks.emit("effect", "off", name); };
+        const fx = { src, gn };
+        sounding.add(fx);
+        src.onended = () => { sounding.delete(fx); try { gn.disconnect(); } catch {} hooks.emit("effect", "off", name); };
         src.start();
         hooks.emit("effect", "on", name);
       };
@@ -187,6 +196,20 @@ export function createBed(hooks: BedHooks): Bed {
         const buf = lib.get(key);
         if (buf && !late) play(buf);
       });
+    },
+
+    stopEffects(fadeSeconds) {
+      fxGen++;
+      if (!g) return;
+      const ctx = g.synth.ctx, t = ctx.currentTime, fade = Math.max(0.02, fadeSeconds);
+      for (const { src, gn } of sounding) {
+        try {
+          gn.gain.cancelScheduledValues(t);
+          gn.gain.setValueAtTime(gn.gain.value, t);
+          gn.gain.linearRampToValueAtTime(0, t + fade);
+          src.stop(t + fade + 0.02);
+        } catch { /* already stopped */ }
+      }
     },
 
     tick() {

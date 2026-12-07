@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import catalogue from "../../src/audio/catalogue.json" with { type: "json" };
 
 // Set PW_BASE_URL to run against a preview on another port.
 const override = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.PW_BASE_URL;
@@ -427,7 +428,8 @@ test("sound check opens from Home, lists every sound, toggles the narrator, clos
   await page.getByRole("button", { name: "Sound check" }).click();
   const sc = page.getByTestId("sound-check");
   await expect(sc).toBeVisible();
-  for (const [id, n] of [["sc-soundscapes", 23], ["sc-music", 6], ["sc-signals", 4], ["sc-effects", 21]] as const) {
+  const count = (o: object): number => Object.keys(o).length;
+  for (const [id, n] of [["sc-soundscapes", count(catalogue.soundscapes)], ["sc-music", count(catalogue.music)], ["sc-signals", 4], ["sc-effects", count(catalogue.effects)]] as const) {
     const rows = page.getByTestId(id).getByTestId("sc-row");
     await expect(rows).toHaveCount(n);
     // a sound with no recording yet says so in place of its Play button
@@ -621,4 +623,33 @@ test("nearby places: Back stops a playing story first, then closes the screen; t
   await expect(page.getByTestId("nearby")).toBeVisible();
   await back();
   await expect(page.getByTestId("nearby")).toHaveCount(0);
+});
+
+test("on the story screen a tap on the right goes on a paragraph and a tap on the left goes back", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = watchConsole(page);
+  await page.goto("/?sim=1&speed=5&scale=1&virtual=1");
+  await thamesCard(page).getByRole("button", { name: /^Ride/ }).click();
+  const scene = page.getByTestId("scene");
+  await expect(scene).toBeVisible({ timeout: 60_000 });
+  const para = () => page.evaluate(() => { const n = window.__versta!.nowPlaying.value; return n?.kind === "story" ? n.para : -1; });
+  await expect.poll(para, { timeout: 20_000 }).toBe(0);
+  await expect(page.getByText("Tap the right side to skip ahead, the left side to go back.")).toBeVisible();
+  const box = (await page.getByTestId("scene-tap").boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.8, box.y + box.height * 0.5);
+  await expect.poll(para).toBe(1);
+  await page.mouse.click(box.x + box.width * 0.8, box.y + box.height * 0.5);
+  await expect.poll(para).toBe(2);
+  // the hint goes once the rider has tapped
+  await expect(page.getByText("Tap the right side to skip ahead, the left side to go back.")).toHaveCount(0);
+  await page.mouse.click(box.x + box.width * 0.15, box.y + box.height * 0.5);
+  await expect.poll(para).toBe(1);
+  await expect(page.locator(".scene .ticks i.on")).toHaveCount(2);
+  // back on the map the story goes on, and Stop in the bar ends it
+  await page.getByRole("button", { name: "Map, keep playing" }).click();
+  await expect(page.getByTestId("mini-bar")).toBeVisible();
+  await page.getByTestId("mini-stop").click();
+  await expect(page.getByTestId("mini-bar")).toHaveCount(0);
+  expect(await page.evaluate(() => window.__versta!.nowPlaying.value)).toBeNull();
+  expect(errors).toEqual([]);
 });

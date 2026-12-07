@@ -29,6 +29,7 @@ export function Dock() {
             {np.manual ? "Next" : np.paused ? "Resume" : "Pause"}
           </button>
           <button type="button" class="btn small play" onClick={() => { sceneOpen.value = true; }}>Open</button>
+          <button type="button" class="btn small ghost" data-testid="mini-stop" onClick={() => currentDirector()?.stopAll()}>Stop</button>
         </div>
       ) : null}
       <div class="dock-label">

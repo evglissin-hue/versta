@@ -106,6 +106,8 @@ const FADE_IN = 0.2;
 /** A yield fades out from 0.20 s to 0.05 s before the phrase onset; a resume starts 0.25 s before it. */
 const YIELD_LEAD = 0.2;
 const RESUME_LEAD = 0.25;
+/** A closed or skipped story's effects fade out this fast. */
+const EFFECT_STOP_FADE = 0.3;
 const MAX_WAIT = 3;
 const MAX_REPLAY = 6;
 const STEP_BACK = 1.5;
@@ -209,6 +211,8 @@ export function createMixer(opts: MixerOptions): MixerWithBed {
   /* ------------------------------------------------------------ shared state */
 
   let voice: VoiceEntry | null = null;
+  /** Virtual mode: effects still "sounding", so stopEffects can end them early in the log. */
+  const virtualFx = new Set<{ name: string; cancel: () => void }>();
   let retiring: VoiceEntry | null = null;
   let navCurrent: NavEntry | null = null;
   const navWaiting: NavEntry[] = [];
@@ -244,6 +248,21 @@ export function createMixer(opts: MixerOptions): MixerWithBed {
     for (const b of v.breaks) { if (b <= c) best = b; else break; }
     if (best !== undefined && c - best <= MAX_REPLAY) return Math.max(0, best - RESUME_LEAD);
     return Math.max(0, c - STEP_BACK);
+  }
+
+  /** Move a voice to `target` seconds: at once when it is sounding (a short fade, then on from there), else on resume. */
+  function seekTo(v: VoiceEntry, target: number): void {
+    if (!v.clip) return;
+    target = Math.min(target, v.clip.duration());
+    if (v.phase === "in" || v.phase === "playing") {
+      v.seekTarget = target;
+      fadeOut(v, "seek", cutNow(v, "exact"));
+    } else if (v.phase === "out" && v.reason === "seek") {
+      v.seekTarget = target;
+    } else {
+      v.cut = { kind: "exact", pos: target, at: clock() };
+    }
+    v.onTime?.(target);
   }
 
   function resumePosition(v: VoiceEntry): number {
@@ -546,16 +565,12 @@ export function createMixer(opts: MixerOptions): MixerWithBed {
       } else {
         target = Math.max(0, head + deltaSeconds);
       }
-      target = Math.min(target, v.clip.duration());
-      if (v.phase === "in" || v.phase === "playing") {
-        v.seekTarget = target;
-        fadeOut(v, "seek", cutNow(v, "exact"));
-      } else if (v.phase === "out" && v.reason === "seek") {
-        v.seekTarget = target;
-      } else {
-        v.cut = { kind: "exact", pos: target, at: clock() };
-      }
-      v.onTime?.(target);
+      seekTo(v, target);
+    },
+    seekVoiceTo(seconds) {
+      const v = voice;
+      if (!v || !Number.isFinite(seconds) || v.phase === "loading" || !v.clip) return;
+      seekTo(v, Math.max(0, seconds));
     },
 
     playNav(src, o): PlayHandle {
@@ -584,7 +599,19 @@ export function createMixer(opts: MixerOptions): MixerWithBed {
       const level = o?.level ?? 1;
       if (real) { bed.effect(name, level); return; }
       logEvent("effect", "on", name);
-      after(ms(EFFECT_SECONDS[name] ?? 3), () => logEvent("effect", "off", name));
+      const fx = { name, cancel: (): void => {} };
+      virtualFx.add(fx);
+      fx.cancel = after(ms(EFFECT_SECONDS[name] ?? 3), () => { virtualFx.delete(fx); logEvent("effect", "off", name); });
+    },
+    stopEffects(fadeSeconds = EFFECT_STOP_FADE) {
+      if (disposed) return;
+      const fade = Math.max(0, fadeSeconds);
+      if (real) { bed.stopEffects(fade); return; }
+      for (const fx of [...virtualFx]) {
+        fx.cancel();
+        virtualFx.delete(fx);
+        after(ms(fade), () => logEvent("effect", "off", fx.name));
+      }
     },
 
     preload(srcs) {

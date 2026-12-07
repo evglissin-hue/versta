@@ -88,3 +88,24 @@ Oak put back; all 65 whole ride tests pass. Browser rides (`npx playwright test 
 
 Rider's seat: Home card, arrival, story, stop sheet, stops list, aside and finish at 390 x 844 in light and dark.
 Nothing misread.
+
+## From a real ride (7 Dec 2026, afternoon)
+
+Evgeny found two things on the road:
+
+- The story screen did not answer a tap. Now it works like a phone's story viewer: a tap on the right two thirds goes
+  to the next paragraph (after the last, on to the next story, as Next story does), a tap on the left third goes back
+  to the start of the paragraph, or to the one before when it has only just begun (3 s). The voice jumps exactly to
+  the paragraph mark (`seekVoiceTo`, no snapping to a break), and the paragraph's effect plays as it lands. A one line
+  hint shows until the first tap.
+- Sound went on after leaving a story. Closing or skipping a story now fades its effects in 0.3 s (they used to play
+  to the end), a pause silences them too, and a story the rider closes fades the soundscape and music in 1.5 s
+  instead of lingering for 26 s. A story that ends by itself still lingers. "Back to map" kept the story playing,
+  which reads like an exit, so it now says "Map, keep playing", and the bar on the map gains a Stop button: before,
+  a story sent to the map could be paused but not stopped.
+
+Checks added for the whole class: director tests (effects silent within 0.5 s of a close, a pause or a stop; the bed
+gone within 1.6 s of a close; taps both ways, effects re-armed going back and not played late going forward; a tap
+past the last paragraph moves on), mixer tests (`stopEffects`, `seekVoiceTo`), and a browser test that taps the story
+screen both ways, then stops the story from the map. The sound check test now counts sounds from the catalogue (it
+still expected 21 effects).
