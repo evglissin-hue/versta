@@ -101,6 +101,20 @@ describe("route store", () => {
     expect(r.index().map((e) => e.id)).toEqual(["alpha", "bravo"]);
   });
 
+  it("2b. a downloaded route the WebView cannot read: its file comes from the phone, the rest from the site", async () => {
+    const a = await A_V1(), b = await B_V1();
+    const r = rig({ builtIn: [a] });
+    putIndex(r.dev, [a, b]); putSite(r.dev, b);
+    await r.store.start();
+    expect(b64ToText((await r.store.readOwn("bravo", "audio/b.mp3"))!)).toBe("bbbbbbbb");
+    expect(await r.store.readOwn("bravo", "../x")).toBeNull();
+    expect(await r.store.readOwn("alpha", "pic.jpg")).toBeNull(); // built in: not a downloaded copy
+    r.store.useSite("alpha"); // does nothing for a route with no downloaded copy
+    expect(r.store.baseFor("alpha")).toBeNull();
+    r.store.useSite("bravo");
+    expect(r.store.baseFor("bravo")).toBe(`${SITE}packs/bravo/`);
+  });
+
   it("3. on mobile data the route waits on the site, and a tap downloads it", async () => {
     const b = await B_V1();
     const r = rig();

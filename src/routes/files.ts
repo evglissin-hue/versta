@@ -69,10 +69,9 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
 
 /**
  * The address the WebView reads a file in the data folder from: `<origin>/_capacitor_file_/<absolute path>`, the form
- * Capacitor's local server answers. Built here rather than with Capacitor.convertFileSrc, which hands back the path
- * unchanged (a file:// URL the https page cannot read) whenever the native bridge's version of it is missing, and
- * which keeps a doubled slash. The first downloaded route (lea-valley, 7 Dec 2026) could not be read on the phone:
- * no pack.json, no hero picture.
+ * Capacitor's local server answers. It is the address Capacitor.convertFileSrc builds, made here so it can be tested.
+ * The first downloaded route (lea-valley, 7 Dec 2026) still could not be read on the phone at this address, cause not
+ * yet known: loadPack (src/ride.ts) then reads the route file with the file API and the media from the site.
  */
 export function localFileUrl(origin: string, root: string, path: string): string {
   let abs = `${root}/${path}`.replace(/^file:\/\//, "").replace(/\/{2,}/g, "/");

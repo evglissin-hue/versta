@@ -11,6 +11,8 @@ import { effect } from "@preact/signals";
 import { createDirector } from "./story/director";
 import { beginRecording, type RideRecorder } from "./record/recorder";
 import { isNative } from "./native/platform";
+import { routeStore } from "./routes/store";
+import { b64ToText } from "./routes/files";
 import { ensurePermission, rideNotice } from "./native/notify";
 import { IDLE_NAV, directorLog, gpsError, nav, nowPlaying, openStop, pack, packBase, packIndex, screen, settings, simulated, startChoice } from "./state";
 import type { Director, Fix, FixSource, LngLat, Mixer, NavEngine, Pack, RouteGraph, SoundEvent, StartChoice } from "./types";
@@ -71,12 +73,40 @@ export function simFromUrl(): SimOptions | null {
   };
 }
 
+/**
+ * Read a route file. On the Android app a downloaded route the WebView cannot read (lea-valley, 7 Dec 2026, cause
+ * not yet known) is read from the phone with the file API, and its audio and pictures come from the site for the
+ * rest of the session. The error says what failed, for the line under "Could not load the route".
+ */
 export async function loadPack(id: string): Promise<Pack> {
-  const res = await fetch(`${packBase(id)}pack.json`);
-  if (!res.ok) throw new Error(`Could not load route ${id}`);
-  const p = (await res.json()) as Pack;
-  pack.value = p;
-  return p;
+  const url = `${packBase(id)}pack.json`;
+  let why: string;
+  try {
+    const res = await fetch(url);
+    if (res.ok) {
+      const p = (await res.json()) as Pack;
+      pack.value = p;
+      return p;
+    }
+    why = `status ${res.status}`;
+  } catch (e) {
+    why = e instanceof Error ? e.message : String(e);
+  }
+  const where = url.replace(/^https?:\/\/[^/]+/, "").slice(-60);
+  if (isNative() && routeStore.isDownloaded(id)) {
+    const raw = await routeStore.readOwn(id, "pack.json");
+    if (raw) {
+      try {
+        const p = JSON.parse(b64ToText(raw)) as Pack;
+        routeStore.useSite(id);
+        console.warn(`[versta] ${where}: ${why}; read from the phone, media from the site`);
+        pack.value = p;
+        return p;
+      } catch { /* a broken copy: report it below */ }
+    }
+    throw new Error(`${where}: ${why}; on the phone: ${raw ? "unreadable" : "missing"}`);
+  }
+  throw new Error(`${where}: ${why}`);
 }
 
 async function acquireWake(): Promise<WakeLockSentinel | null> {

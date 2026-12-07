@@ -4,7 +4,7 @@ import { offlineStatus, removePackOffline, savePackOffline, updatedSinceSaved } 
 import { routeStore } from "../routes/store";
 import { isNative } from "../native/platform";
 import { forgetSavedRide, loadPack, savedRide, simFromUrl, startRide, type SavedRide } from "../ride";
-import { heroSrc, packIndex, routeStatus } from "../state";
+import { SITE_URL, heroSrc, packIndex, routeStatus } from "../state";
 import type { PackIndexEntry, RouteUpdate, Transfer } from "../types";
 import { fmtDate, fmtListening, fmtMB, pad2 } from "./format";
 import { Sheet } from "./Sheet";
@@ -63,9 +63,10 @@ const reached = signal<Record<string, string>>({});
 async function ride(id: string, resume: SavedRide | null = null): Promise<void> {
   startPhase.value = { id, phase: "loading" }; startFailure.value = null;
   let p;
-  try { p = await loadPack(id); } catch { startFailure.value = { id, kind: "load", resume }; startPhase.value = null; return; }
+  const detail = (e: unknown): string => (e instanceof Error ? e.message : String(e)).slice(0, 160);
+  try { p = await loadPack(id); } catch (e) { startFailure.value = { id, kind: "load", resume, detail: detail(e) }; startPhase.value = null; return; }
   startPhase.value = { id, phase: "starting" };
-  try { await startRide(p, undefined, resume); } catch { startFailure.value = { id, kind: "start", resume }; }
+  try { await startRide(p, undefined, resume); } catch (e) { startFailure.value = { id, kind: "start", resume, detail: detail(e) }; }
   startPhase.value = null;
 }
 
@@ -154,7 +155,11 @@ function Card({ entry }: { entry: IndexEntry }) {
   return (
     <article class="card" data-testid="route-card">
       <div class="card-pic">
-        <img src={heroSrc(entry)} alt="" loading="eager" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+        <img src={heroSrc(entry)} alt="" loading="eager" onError={(e) => {
+          // a downloaded route the WebView cannot read: try the site's copy once, then hide
+          const img = e.currentTarget as HTMLImageElement, site = `${SITE_URL}${entry.hero}`;
+          if (img.src !== site) img.src = site; else img.style.display = "none";
+        }} />
         <div class="card-words">
           <span class="label">{entry.mode === "bicycling" ? "Bike ride" : "Walk"}</span>
           <h2>{entry.name}</h2>
@@ -194,6 +199,7 @@ function Card({ entry }: { entry: IndexEntry }) {
       {failure ? (
         <div class="failure" role="alert" data-testid="load-failure">
           <p class="warn-note">{failure.kind === "load" ? "Could not load the route. Check your connection and try again." : "Could not start the ride. Try again."}</p>
+          {failure.detail ? <p class="fine-print" data-testid="load-failure-detail">Details: {failure.detail}</p> : null}
           <button type="button" class="btn" disabled={busy} onClick={() => void ride(failure.id, failure.resume)}>Try again</button>
         </div>
       ) : null}

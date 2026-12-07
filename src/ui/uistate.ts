@@ -77,7 +77,8 @@ export const firstRideSheet = signal<{ id: string; resume: SavedRide | null } | 
 /** A ride being started from Home: the route is loading, or the ride itself is starting. */
 export const startPhase = signal<{ id: string; phase: "loading" | "starting" } | null>(null);
 /** The last start that failed, with what it takes to try again. */
-export const startFailure = signal<{ id: string; kind: "load" | "start"; resume: SavedRide | null } | null>(null);
+/** `detail`: what failed, in small print under the message, so a screenshot says why. */
+export const startFailure = signal<{ id: string; kind: "load" | "start"; resume: SavedRide | null; detail?: string } | null>(null);
 /** The device has no network. */
 export const netDown = signal(typeof navigator !== "undefined" && navigator.onLine === false);
 

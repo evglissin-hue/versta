@@ -73,6 +73,13 @@ export interface RouteStore {
   current(): Plan;
   /** The folder of a downloaded route (with a trailing slash), or null when its own copy is used. */
   baseFor(id: string): string | null;
+  /** A file of a downloaded route as base64, read with the file API rather than through the WebView; null if none. */
+  readOwn(id: string, path: string): Promise<string | null>;
+  /**
+   * The WebView could not read this downloaded route (lea-valley, 7 Dec 2026): read its files from the site for the
+   * rest of this session instead. Audio and pictures need no CORS, so only the network is needed.
+   */
+  useSite(id: string): void;
 }
 
 function readJson<T>(storage: StoreDeps["storage"], key: string, fallback: T): T {
@@ -126,10 +133,14 @@ export function createRouteStore(deps: StoreDeps): RouteStore {
     return last;
   }
 
+  /** Downloaded routes the WebView could not read this session: their files come from the site. */
+  const fromSite = new Set<string>();
+
   function baseFor(id: string): string | null {
     const st = last.status[id];
     const rec = record[id];
-    return st?.kind === "on-phone" && st.source === "downloaded" && rec ? `${dev.uri(folder(id, rec.version))}/` : null;
+    if (!(st?.kind === "on-phone" && st.source === "downloaded" && rec)) return null;
+    return fromSite.has(id) ? `${deps.siteUrl}packs/${encodeURIComponent(id)}/` : `${dev.uri(folder(id, rec.version))}/`;
   }
 
   /** Wait while a ride runs. A ride starting lets the current file finish, then transfers wait here. */
@@ -461,6 +472,12 @@ export function createRouteStore(deps: StoreDeps): RouteStore {
     },
     current: () => last,
     baseFor,
+    async readOwn(id, path) {
+      const rec = record[id];
+      if (!rec || !safePath(path)) return null;
+      try { return await dev.read(`${folder(id, rec.version)}/${path}`); } catch { return null; }
+    },
+    useSite(id) { if (record[id]) fromSite.add(id); },
   };
 }
 
@@ -516,4 +533,8 @@ export const routeStore = {
   fetch: (id: string): Promise<void> => real?.fetch(id) ?? Promise.resolve(),
   remove: (id: string): Promise<boolean> => real?.remove(id) ?? Promise.resolve(false),
   rideEnded: (): Promise<void> => real?.rideEnded() ?? Promise.resolve(),
+  readOwn: (id: string, path: string): Promise<string | null> => real?.readOwn(id, path) ?? Promise.resolve(null),
+  useSite: (id: string): void => real?.useSite(id),
+  /** True when this route is read from a downloaded copy on the phone. */
+  isDownloaded: (id: string): boolean => real?.baseFor(id) != null,
 };
