@@ -1,0 +1,58 @@
+# Iteration 8: what the review rounds found
+
+Request: two new rides north (brief: `it8-00-two-routes.md`). Evgeny then asked to focus on the Lea Valley Loop, so
+this iteration ships one pack, `lea-valley`, "Lea Valley Loop": 24.3 km, 6 stops, 6 stories, 11 passing-by stories,
+about 15 minutes of listening. The Highgate Loop is parked: its line is planned and committed
+(`tools/content/highgate-loop.plan.json`, `.track.json`, 18.5 km, gentle way to the cemetery gates, Parliament Hill
+Fields cycle path), its stories are not written and it is not in the index.
+
+## What changed from the brief
+
+- Stop 1 (Chesnut Road) sits 60 m east of the High Road corner: the last 100 m of Chesnut Road are one way, so the line
+  comes in from the east (bikes may ride against the one way there) and turns back east on the line of the chase.
+- Stop 2 (Stonebridge Lock): the line reaches the towpath about 330 m south of the lock, rides up to it and turns back
+  south. The marsh paths that reach the lock from the west are footways or no better; a short out and back on the
+  towpath is the honest price of standing at the lock where the robbers crossed.
+- The way home leaves the Regent's Canal towpath at De Beauvoir Crescent for Whitmore Road, Pitfield Street and Murray
+  Grove (2.1 km of towpath instead of 3.1 km).
+- Cycle routes, cycleways or towpaths: 96% of segment 1, 100% of 2 and 3, 73% of 4, 69% of 5. No walking sections.
+
+## Round 1
+
+Quality check:
+
+- Stories checked against sources by the master (the independent fact check agent was stopped early by Evgeny;
+  its downloaded sources were used). Russell's Autobiography (archive.org), Ken Weller's history of the North London
+  anti war movement (libcom), Wikipedia on the Tottenham Outrage and the Roe I Triplane, Bow Arts and London Remembers
+  on Parkesine, Wikipedia on Wenlock Basin.
+- Fixed: Basil Thomson did not just note that the Express would print the address; his own diary says he arranged
+  it. The mob was led by officers. The sledgehammer and the single arrest (a delegate) are from Weller. Newman's first
+  name was not confirmed and was removed. George Smith was hit and lived. The chase order at Stonebridge Lock follows
+  Wikipedia (river bridge, canal bank, the lock, a second bridge). Lepidus: the inquest found the fatal bullet was his
+  own. The King's Police Medal of July 1909 recognises the chase. A grocer's cart, not a greengrocer's. Roe was thrown
+  out of Brooklands. Parkesine "objects exploded" removed (not confirmed). Two asides trimmed to what could be
+  checked (the Markfield engine figures, the 1888 prophet in Victoria Park).
+- Not confirmed and hedged: Roe's first flight date (5 June, 13 July or 23 July, the story says so), "petrol" (told as
+  the firm's own claim), "one arch to live in" (told as a story).
+
+Dead-end hunt and checks:
+
+- `npm run check`: 501 tests pass (the pack integrity, whole ride and way back tests now run over four packs).
+- A new pack cannot be built from scratch with the tools as they are: `build_pack.py` needs a breaks file with an
+  entry for every aside clip, and the asides are only recorded by `narrate.py` from `pack.json`. Bootstrapped with
+  real breaks for the stories and placeholder entries for the asides, then `find_breaks.py` and `pack_sound.py` after
+  `narrate.py`. Worth a `--no-sound` first build in `build_pack.py` next time.
+- `narrate.py` refused a house number in an aside ("number 172"): added to `lea-valley.say.json`.
+- Playwright needed `npx playwright install chromium-headless-shell` (1.65.1 wants build 1255).
+- Browser rides for `lea-valley` (`npx playwright test -g lea-valley`): a full ride reaches every stop, speaks every
+  turn once and plays every core story; joining part way; city GPS jitter; a fast rider. 4 passed. The other packs did
+  not change and were not run again.
+
+Rider's seat: Home, whole route, riding, arrival at Stonebridge Lock, the tram chase story, a passing-by story, the
+stops list and the finish screen at 390 by 844 in light and dark. Text fits, the stop notes read as directions, the
+ILN tram chase cover carries the story scene. Nobody has listened to the recordings yet.
+
+Not done:
+
+- No picture for the Brotherhood Church, Hackney Wick or the home closer (no public domain picture found).
+- Seg 2 and the second half of seg 3 have no passing-by story.

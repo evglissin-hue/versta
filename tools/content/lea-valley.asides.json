@@ -1,0 +1,145 @@
+[
+ {
+  "id": "balls-pond",
+  "seg": 1,
+  "street": "Kingsbury Road",
+  "near": [
+   -0.0785,
+   51.549
+  ],
+  "frac": 0.5,
+  "title": "The pond with a name",
+  "tags": [],
+  "text": "This road runs beside Balls Pond, though the pond is long gone. It was a place for shooting ducks, and Walter Besant called the neighbourhood notorious for baiting and cruel sports. He thought it was named for a John Ball, who kept a tavern here called the Salutation. Behind the houses off Kingsbury Road lies a small Jewish burial ground, used from 1843 until 1951."
+ },
+ {
+  "id": "general-booth",
+  "seg": 1,
+  "street": "Stoke Newington Church Street",
+  "near": [
+   -0.0775,
+   51.563
+  ],
+  "frac": 0.3,
+  "title": "The General's grave",
+  "tags": [],
+  "text": "Just east of this crossing, behind the wall, is Abney Park, a cemetery for people of any faith. William Booth, who founded the Salvation Army, lies by the Church Street side. When he died in 1912, a hundred and fifty thousand people filed past his coffin. Ten thousand Salvationists and forty bands followed it to the grave. A policeman from Tottenham is buried here too, and you will meet him soon."
+ },
+ {
+  "id": "poe-school",
+  "seg": 1,
+  "street": "Stoke Newington Church Street",
+  "near": [
+   -0.0762,
+   51.5622
+  ],
+  "frac": 0.6,
+  "title": "Poe at school",
+  "tags": [],
+  "text": "A plaque at number 172 marks the site of the Manor House School. From 1817 to 1820 a boy called Edgar Allan Poe was a pupil here, taught Latin and Horace by the Reverend John Bransby. Years later Poe gave a Reverend Doctor Bransby a part in his story William Wilson, which is set in a school like this one."
+ },
+ {
+  "id": "new-river",
+  "seg": 1,
+  "street": "West Bank",
+  "near": [
+   -0.0815,
+   51.5705
+  ],
+  "frac": 0.5,
+  "title": "The river that is not",
+  "tags": [],
+  "text": "The water beside you is the New River, which is neither new nor a river. It is a channel dug by hand to bring clean drinking water to London from springs in Hertfordshire, and it opened in 1613. Since 1946 the old end at Islington has been cut off, so it now finishes near here, at a reservoir that has become a nature reserve."
+ },
+ {
+  "id": "markfield-engine",
+  "seg": 1,
+  "street": "Markfield Road",
+  "near": [
+   -0.0617,
+   51.5819
+  ],
+  "frac": 0.5,
+  "title": "The beam engine",
+  "tags": [],
+  "text": "Inside the brick engine house in Markfield Park is a steam beam engine from 1886, built to pump Tottenham's sewage. It works every day until 1905, then only when storms swell the flow. Volunteers rescue it in the 1970s, and on its steaming days it still turns."
+ },
+ {
+  "id": "wetlands-coppermill",
+  "seg": 3,
+  "street": "",
+  "near": [
+   -0.05637,
+   51.58494
+  ],
+  "frac": 0.5,
+  "title": "Reservoirs and a mill",
+  "tags": [],
+  "text": "On your left lie the Walthamstow reservoirs, dug from the 1860s for the East London Waterworks Company. The first were dug by hand. The last and largest, Lockwood, needed twelve hundred and fifty men and fifty horses. Further on stands the Coppermill, where a mill has worked for centuries: it has ground corn, made gunpowder, paper and leather, pressed oil and rolled copper."
+ },
+ {
+  "id": "hackney-marsh-rubble",
+  "seg": 4,
+  "street": "Lee Canal Towpath",
+  "near": [
+   -0.03,
+   51.554
+  ],
+  "frac": 0.5,
+  "title": "The marsh made of London",
+  "tags": [],
+  "text": "Those football pitches stand on the rubble of the Blitz. Between 1940 and 1946 about two million cubic metres of broken brick and concrete from bombed London were dumped on Hackney Marsh, raising the ground by around three metres. The pitches on top became the home of Sunday league football. The bricks are still down there, under the grass."
+ },
+ {
+  "id": "matchbox",
+  "seg": 5,
+  "street": "Wallis Road",
+  "near": [
+   -0.023,
+   51.5445
+  ],
+  "frac": 0.3,
+  "title": "Small enough for a matchbox",
+  "tags": [],
+  "text": "A plaque near here remembers Lesney Products, the Hackney firm that made Matchbox toys. In the early 1950s co owner Jack Odell made a tiny road roller for his daughter, because her school allowed only toys that fitted in a matchbox. The roller sold, and so did the two models after it. The firm sold them in boxes like matchboxes, and the name stuck."
+ },
+ {
+  "id": "victoria-park-forum",
+  "seg": 5,
+  "street": "Northern Drive",
+  "near": [
+   -0.04,
+   51.539
+  ],
+  "frac": 0.5,
+  "title": "The East End's soapbox",
+  "tags": [],
+  "text": "Victoria Park opens in 1845, on land spoiled by gravel pits and brickfields. Its big central lawn becomes the East End's own Speakers' Corner, where every Sunday someone is on a box. Socialists like William Morris come here to speak. Speaking in the park carries on until well after the Second World War."
+ },
+ {
+  "id": "halley",
+  "seg": 5,
+  "street": "",
+  "near": [
+   -0.07847,
+   51.53679
+  ],
+  "frac": 0.5,
+  "title": "Born in Haggerston",
+  "tags": [],
+  "text": "You are passing through Haggerston. In 1656 Edmond Halley is born here, the son of a soap maker, when Haggerston is a hamlet in the fields. He grows up to work out that the comets seen in 1531, 1607 and 1682 are one and the same, and that it will be back in 1758. He dies in 1742. It comes back on time."
+ },
+ {
+  "id": "hoxton-duel",
+  "seg": 5,
+  "street": "Pitfield Street",
+  "near": [
+   -0.08404,
+   51.53316
+  ],
+  "frac": 0.5,
+  "title": "A duel in Hoxton Fields",
+  "tags": [],
+  "text": "Pitfield Street runs up through what were Hoxton Fields, open ground outside the City. On the twenty second of September 1598 the playwright Ben Jonson fights a duel here with an actor, Gabriel Spenser, and kills him. At the Old Bailey he escapes the rope by reading a verse in Latin, the old benefit of clergy. They brand his thumb and let him go."
+ }
+]

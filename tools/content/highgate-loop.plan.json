@@ -1,0 +1,11 @@
+{
+ "comment": "Segments listed here are planned again by tools/router.py. via points are [lng, lat] gates, in order. Stops: Caledonian Road at the prison gate; Royal College Street by number 8 on the Cycleway 6 track; Swain's Lane between the two cemetery gates (the line comes up the lower half of Swain's Lane and turns back: no climb to the village); Lawn Road by the Isokon; Chester Road at the Broad Walk (the Broad Walk itself is closed to bikes); Albany Street by the White House; the end of Wharf Road for home.",
+ "replan": {
+  "1": {"why": "From the prison gate on Caledonian Road to Royal College Street by number 8, by the quietest reasonable way across to Camden.", "from": [-0.117731, 51.544854], "to": [-0.13350, 51.53620], "via": []},
+  "2": {"why": "North on the Cycleway 6 track up Royal College Street, through Kentish Town to Highgate Road, then up the lower half of Swain's Lane to the cemetery gates. Not Highgate West Hill or the top of Swain's Lane.", "from": [-0.13350, 51.53620], "to": [-0.146592, 51.566783], "via": [[-0.1404, 51.5440], [-0.1489, 51.5620]], "gate": 40, "avoid": {"Highgate West Hill": 10, "Highgate Hill": 10, "Dartmouth Park Hill": 5}},
+  "3": {"why": "Turn back down Swain's Lane, then Highgate Road, Gordon House Road, Mansfield Road and Fleet Road to Lawn Road and the Isokon.", "from": [-0.146592, 51.566783], "to": [-0.16150, 51.55175], "via": [[-0.1489, 51.5620]], "gate": 40, "avoid": {"Highgate West Hill": 10, "Highgate Hill": 10}},
+  "4": {"why": "Lawn Road, Maitland Park, Chalk Farm, Regent's Park Road past Engels's house at number 122 facing Primrose Hill, Prince Albert Road, the Outer Circle by the zoo, then Chester Road to the Broad Walk.", "from": [-0.16150, 51.55175], "to": [-0.149868, 51.52827], "via": [[-0.15730, 51.54050]], "gate": 40},
+  "5": {"why": "Chester Road east, the Outer Circle, out by Chester Gate and down Albany Street to the White House.", "from": [-0.149868, 51.52827], "to": [-0.14420, 51.52560], "via": []},
+  "6": {"why": "Home from Albany Street by side streets through Somers Town and King's Cross: not Euston Road.", "from": [-0.14420, 51.52560], "to": [-0.096019, 51.53153], "via": [], "avoid": {"Euston Road": 5, "Marylebone Road": 5}}
+ }
+}

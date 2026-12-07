@@ -1,0 +1,108 @@
+{
+ "comment": "Segments listed here are planned again by tools/router.py. via points are [lng, lat] gates, in order. Stops: Southgate Road outside the Tesco Express at numbers 14 to 18, the north corner of Balmes Road where the Brotherhood Church stood; Chesnut Road 60 m east of the High Road corner, beside Tottenham Police Station, looking at the corner where Schnurmann's factory stood (the line comes in from the east and turns back); the towpath at Stonebridge Lock, where the robbers crossed the Lea; the towpath under the A. V. Roe Arches on Walthamstow Marshes; Wallis Road in Hackney Wick by the First Plastic plaque; the end of Wharf Road for home.",
+ "replan": {
+  "1": {
+   "why": "North on Cycleway 1 and the quiet streets beside it, through De Beauvoir, Dalston, Stoke Newington and Stamford Hill to Tottenham, arriving along Chesnut Road from the east (bikes may ride against the one way) to the stop by the police station, 60 m from the High Road corner.",
+   "from": [
+    -0.08615,
+    51.53825
+   ],
+   "to": [
+    -0.069,
+    51.591
+   ],
+   "via": [],
+   "avoid": {
+    "Kingsland Road": 3,
+    "Kingsland High Street": 3,
+    "Stoke Newington High Street": 3,
+    "Stamford Hill": 3,
+    "High Road": 3
+   }
+  },
+  "2": {
+   "why": "On the line of the 1909 chase: turn back east down Chesnut Road, across the railway and Tottenham Marshes, reaching Stonebridge Lock from the marsh side, so the towpath south after the lock is not ridden twice.",
+   "from": [
+    -0.069,
+    51.591
+   ],
+   "to": [
+    -0.05042,
+    51.59699
+   ],
+   "via": [
+    [
+     -0.064,
+     51.59
+    ],
+    [
+     -0.0551737,
+     51.594647
+    ],
+    [
+     -0.0528447,
+     51.595784
+    ],
+    [
+     -0.052196,
+     51.596518
+    ]
+   ],
+   "gate": 25
+  },
+  "3": {
+   "why": "South down the Lea towpath past Tottenham Hale, the Walthamstow reservoirs and Springfield Park to the A. V. Roe Arches.",
+   "from": [
+    -0.05042,
+    51.59699
+   ],
+   "to": [
+    -0.05118,
+    51.56758
+   ],
+   "via": []
+  },
+  "4": {
+   "why": "On down the towpath past Lea Bridge and Hackney Marshes to Hackney Wick and the First Plastic plaque on Wallis Road.",
+   "from": [
+    -0.05118,
+    51.56758
+   ],
+   "to": [
+    -0.0245,
+    51.54462
+   ],
+   "via": []
+  },
+  "5": {
+   "why": "Home from Hackney Wick through Victoria Park, a short stretch of the Regent's Canal towpath, then the quiet streets of Haggerston and Hoxton (Dunston Road, Orsman Road, Pitfield Street) to Wenlock Basin. Not Hackney Road, not the towpath all the way.",
+   "from": [
+    -0.0245,
+    51.54462
+   ],
+   "to": [
+    -0.096019,
+    51.53153
+   ],
+   "via": [
+    [
+     -0.042,
+     51.5375
+    ],
+    [
+     -0.0747,
+     51.5364
+    ],
+    [
+     -0.0865,
+     51.5331
+    ]
+   ],
+   "avoid": {
+    "Hackney Road": 4,
+    "Kingsland Road": 3
+   },
+   "gate": 40
+  }
+ }
+}

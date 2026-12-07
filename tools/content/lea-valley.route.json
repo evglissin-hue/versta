@@ -1,0 +1,199 @@
+[
+ {
+  "id": "lea-valley",
+  "name": "Lea Valley Loop",
+  "mode": "bicycling",
+  "km": 24,
+  "ride": "1.5 to 2 h",
+  "blurb": "North on Cycleway 1 through De Beauvoir and Stoke Newington to Tottenham, then on the line of the 1909 chase across the marshes to the Lea, down the towpath past the reservoirs and Walthamstow Marshes to Hackney Wick, and home through Victoria Park. A riot for the Russian Revolution, two Latvian robbers and a hijacked tram, the first British aeroplane and the first plastic.",
+  "card_blurb": "North on Cycleway 1 to Tottenham, then down the River Lea towpath to Hackney Wick and home through Victoria Park.",
+  "legs": [
+   {
+    "name": "Out: Cycleway 1 to Tottenham",
+    "from": 0,
+    "to": 1
+   },
+   {
+    "name": "Back: the chase, the Lea and home",
+    "from": 2,
+    "to": 5
+   }
+  ],
+  "stops": [
+   {
+    "id": "brotherhood-church",
+    "name": "Southgate Road, the Brotherhood Church",
+    "lat": 51.53825,
+    "lng": -0.08615,
+    "amb": "oldstreet",
+    "note": "Stop on Southgate Road at the north corner of Balmes Road. The block of flats with the Tesco Express stands where the chapel was. Picture a crowd filling the road.",
+    "stories": [
+     {
+      "title": "The mob at the Brotherhood Church",
+      "kind": "core",
+      "mood": "minor",
+      "amb": "rally",
+      "tags": [
+       "Russia"
+      ],
+      "paras": [
+       "Stand on the corner of Balmes Road. The flats above you stand where a chapel stood, built as Southgate Road Chapel in 1862. In the 1890s the minister, Bruce Wallace, renames it the Brotherhood Church. In 1907 it held the Russian congress you heard about in Whitechapel.",
+       "Now it is the twenty eighth of July 1917. The Tsar has fallen, and British socialists want councils of workers and soldiers on the Russian model. The first hall has pulled out under police pressure, so some two hundred and fifty delegates come here.",
+       "The venue is meant to be private. But the night before, Basil Thomson, the head of Special Branch, writes in his diary that he has arranged for the Daily Express to publish where the meeting is, and that strong opposition may be expected. Leaflets in the pubs say the delegates are in touch with the Germans, and signal to their aeroplanes where to drop the bombs. By three o'clock a crowd surrounds the church, thousands by some estimates.",
+       "At a quarter past three a sledgehammer appears from nowhere and the front door gives way. Francis Meynell tries to hold it and comes back, Bertrand Russell remembers, with his face streaming with blood.",
+       "The mob bursts in, led by a few officers. Russell tells the rest. The officers want the women to leave first, so they can deal with the pacifist men. Ethel Snowden refuses unless the men may go too, and the other women agree. Then two women from the crowd come at Russell with boards full of rusty nails.",
+       "A lady from the meeting begs the police to protect him. They shrug at a famous philosopher. They move only when she says he is the brother of an earl, too late. Russell owes his life, he says, to a young woman he never knew, who stood between him and the boards.",
+       "The police arrest one man that day, a delegate. Later the church's minister asks Russell back to speak, and that time the mob sets fire to the pulpit."
+      ],
+      "music": "russia",
+      "sfx": [
+       {
+        "para": 2,
+        "name": "crowd"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chesnut-road",
+    "name": "Tottenham, Chesnut Road",
+    "lat": 51.591,
+    "lng": -0.069,
+    "amb": "oldstreet",
+    "note": "Stand in Chesnut Road, about sixty metres east of the High Road corner and a few steps from the police station. Look back to the corner, where Schnurmann's rubber factory stood.",
+    "arrive_radius": 25,
+    "stories": [
+     {
+      "title": "The wages car",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Russia"
+      ],
+      "paras": [
+       "Look back to the High Road corner. In 1909 Schnurmann's rubber factory stands there, a few steps from the police station, which is not the best place to rob it.",
+       "It is Saturday, the twenty third of January. Every week the factory car brings the wages from a bank in Hackney: eighty pounds in gold, silver and coppers. In it are the chauffeur, Joseph Wilson, and a seventeen year old office boy, Albert Keyworth, holding the bag.",
+       "Two men wait at the gate. Paul Hefeld is twenty one, a big man who works at the factory. The story goes that he never gave his name, so the time sheets call him Elephant. Jacob Lepidus is twenty five. Both are Latvian Jews from the Russian Empire, with a past among revolutionaries.",
+       "As the car stops, Lepidus grabs the boy and the bag. Keyworth holds on. Wilson jumps out and goes down in the struggle. Hefeld draws a pistol and fires at him again and again. The bullets tear his coat and one cuts across his stomach, but he lives. Lepidus has the bag.",
+       "The shots are heard at the police station. Constable William Tyler and Constable Newman run out into this road. The two men run east, past where you stand. A passer by, George Smith, throws Lepidus to the ground. Hefeld fires at him four times. Smith lives.",
+       "Now the whole street is after them, some on bicycles borrowed from passers by. The factory car joins the chase. At Mitchley Road the gunmen turn and fire, and a bullet holes the car's water pipe. Ralph Joscelyne, ten years old, is hit in the chest. He is taken to hospital on a bicycle and is dead when he arrives.",
+       "The two men run on towards the marshes. Ride after them. The river is next."
+      ],
+      "music": "noir"
+     }
+    ]
+   },
+   {
+    "id": "stonebridge-lock",
+    "name": "Stonebridge Lock",
+    "lat": 51.59699,
+    "lng": -0.05042,
+    "amb": "towpath",
+    "note": "Stop on the towpath by Stonebridge Lock. The Lea runs beside you, and the open ground behind you is the eastern edge of Tottenham Marshes. Banbury Reservoir lies a little way east.",
+    "stories": [
+     {
+      "title": "The tram chase",
+      "kind": "core",
+      "mood": "minor",
+      "tags": [
+       "Russia"
+      ],
+      "paras": [
+       "You are by Stonebridge Lock. On the twenty third of January 1909 two armed men cross the canal here, at this lock.",
+       "They have come over Tottenham Marshes. Near a rubbish incinerator Constables Tyler and Newman, who have taken a short cut, step out in front of them. Tyler calls on them to give in. Hefeld shoots him through the head, and William Tyler dies in hospital minutes later.",
+       "The pair cross the river by a bridge and hold off the crowd from it. Duck shooters on the marsh fire back, and footballers join the chase. The two men run along the canal bank, cross at this lock, hold the crowd off again from another bridge, and run along the south side of Banbury Reservoir.",
+       "On Chingford Road they board a number nine tram. The driver flees upstairs, and the conductor, Charles Wyatt, is made to drive at pistol point. The police take a tram coming the other way, forty men pile on, and it chases them in reverse. Wyatt says a police station is round the corner, and the pair jump off. They take a milk float and overturn it, then a grocer's cart that will not go fast, because its brake is on.",
+       "By the River Ching there is a six foot fence. Lepidus climbs it. Hefeld, exhausted, cannot, and shoots himself in the head. He lives three weeks, and dies of meningitis on the twelfth of February. Lepidus runs into Hale End and into Oak Cottage, where a woman's children are at home. The police get the children out and go in after him, and he shoots himself too. A constable believes his own shot killed him, but the inquest finds the bullet was Lepidus's own.",
+       "The chase lasts two hours and about six miles, with some four hundred rounds fired and around two dozen people hurt. William Tyler and Ralph Joscelyne are buried near each other at Abney Park, after a funeral watched by a crowd put at up to half a million. That summer the King creates a new medal for police bravery, and officers from this chase are among the first to receive it.",
+       "Two years later, in Sidney Street, London meets Latvian revolutionaries again. That is another ride."
+      ],
+      "music": "russia",
+      "sfx": [
+       {
+        "para": 2,
+        "name": "water-lap"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "roe-arches",
+    "name": "Walthamstow Marshes, the Avro arches",
+    "lat": 51.56758,
+    "lng": -0.05118,
+    "amb": "towpath",
+    "note": "Stand on the towpath under the railway viaduct. The brick arches have plaques for A. V. Roe. His workshop was in the arches here, and he flew from the marsh beside them.",
+    "stories": [
+     {
+      "title": "The Bullseye",
+      "kind": "core",
+      "mood": "bright",
+      "paras": [
+       "Look up at the brick viaduct that carries the railway over the marsh. Two of these arches were once a workshop. The plaques say that under these arches Alliott Verdon Roe assembled his Avro Number One triplane, and that in July 1909 he made the first all British powered flight from Walthamstow Marsh.",
+       "Roe is thirty two, a former merchant navy engineer who watched albatrosses soaring past the ship and decided that men could fly. He tried first at Brooklands, until the owners threw him out. Here he rents two railway arches, one, so the story goes, to live in and one to build in.",
+       "The machine is a triplane of wood and wire, its wings covered in brown paper backed by fabric. He calls it the Bullseye, after the brand of braces made by his brother Humphrey's firm, whose money helped pay for it. For power he has a small nine horsepower motorcycle engine, delivered at the end of May.",
+       "The first hops begin on the fifth of June, about fifty feet. After that the dates are disputed. Many say the first true flight is the thirteenth of July, a hundred feet or so. Others point to the twenty third, when he covers about nine hundred feet. The plaques play safe and say only July.",
+       "By the autumn Roe has been evicted from the arches. He takes the Bullseye to Blackpool and then Wembley. On the first of January 1910 he and Humphrey found a company in Manchester, A. V. Roe and Company, and it becomes Avro. Its 504 teaches a generation of pilots. Its Lancaster flies in the Second World War, and its Vulcan in the Cold War.",
+       "The first triplane, the one that began here, is in the Science Museum."
+      ],
+      "music": "bright",
+      "sfx": [
+       {
+        "para": 2,
+        "name": "hammer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hackney-wick",
+    "name": "Hackney Wick",
+    "lat": 51.54462,
+    "lng": -0.0245,
+    "amb": "yard",
+    "note": "Stop on Wallis Road by the plaque for the first plastic. It says parkesine was first made near this site in 1866, at the Parkesine Works.",
+    "stories": [
+     {
+      "title": "The first plastic",
+      "kind": "optional",
+      "mood": "bright",
+      "paras": [
+       "Look at the plaque on the wall. It says that the first plastic in the world, known as parkesine, was first made near this site in 1866.",
+       "Alexander Parkes is from Birmingham, a metalworker who has made his name in electroplating. His material is cellulose nitrate, treated and softened with solvents. He shows it at the International Exhibition in London in 1862 and wins a bronze medal.",
+       "Its promise is that it can pass for ivory, tortoiseshell or horn, which are getting rare and dear. It can be moulded and dyed. In 1866 Parkes raises a fortune from investors and sets up the Parkesine Company here in Hackney Wick.",
+       "Then it goes wrong. To keep the price down the quality drops. The objects crack and warp, and the stuff burns very easily. By 1868 the company is in liquidation, and its works manager, Daniel Spill, carries the idea on under another name.",
+       "Elsewhere in Hackney Wick, the oil distillers Carless, Capel and Leonard have their Hope Chemical Works. The firm's own history says that in the 1890s it gave the name petrol to a spirit for the new motor engines, and that the registrar refused to let it trademark a word so plain."
+      ],
+      "music": "bright"
+     }
+    ]
+   },
+   {
+    "id": "home",
+    "name": "Wenlock Basin, home",
+    "lat": 51.53153,
+    "lng": -0.096019,
+    "amb": "canal",
+    "note": "Wenlock Basin, and the ride is done.",
+    "pack_id": "wenlock-basin",
+    "pack_name": "Wenlock Basin",
+    "stories": [
+     {
+      "title": "The day the basin leaked",
+      "kind": "optional",
+      "mood": "bright",
+      "paras": [
+       "Before you put the bike away, look at the water. Wenlock Basin is dug in 1826 and takes its name from Wenlock Barns, a farm that stood here.",
+       "The opening goes badly. The cofferdam that holds the canal out of the new basin gives way. The basin fills at once, and the Regent's Canal drops by thirteen inches. Boats stop where they are until the rain brings the water back.",
+       "The leak is mended, the canal fills again, and the basin has held its water ever since. That is the end of the ride."
+      ],
+      "music": "bright"
+     }
+    ]
+   }
+  ]
+ }
+]
