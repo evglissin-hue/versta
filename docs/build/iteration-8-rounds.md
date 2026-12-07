@@ -116,5 +116,5 @@ Evgeny's phone never offered the day's app updates: Check for updates said "Up t
 cannot read exactly like a site with nothing newer, so the cause cannot be told from the phone. Not found from here
 (the native code, the manifest and its headers look right). Now: the Updates panel says "Could not check for a new
 version of the app" with a Get the app link when the site's app manifest cannot be read, and an APK without the
-updater is told an install brings the newer code instead of saying nothing. He installed the APK by hand; the next
+updater is told an install brings the newer code instead of saying nothing. For now the APK is installed by hand; the next
 in-app update shows whether the updater works on his phone after a fresh install.
