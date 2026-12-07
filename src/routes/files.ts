@@ -67,13 +67,26 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
 
 /* ------------------------------------------------------------------ Capacitor */
 
+/**
+ * The address the WebView reads a file in the data folder from: `<origin>/_capacitor_file_/<absolute path>`, the form
+ * Capacitor's local server answers. Built here rather than with Capacitor.convertFileSrc, which hands back the path
+ * unchanged (a file:// URL the https page cannot read) whenever the native bridge's version of it is missing, and
+ * which keeps a doubled slash. The first downloaded route (lea-valley, 7 Dec 2026) could not be read on the phone:
+ * no pack.json, no hero picture.
+ */
+export function localFileUrl(origin: string, root: string, path: string): string {
+  let abs = `${root}/${path}`.replace(/^file:\/\//, "").replace(/\/{2,}/g, "/");
+  if (!abs.startsWith("/")) abs = `/${abs}`;
+  return `${origin.replace(/\/+$/, "")}/_capacitor_file_${encodeURI(abs)}`;
+}
+
 /** The phone's device. Only call it inside the Android app. */
 export async function capacitorDevice(): Promise<Device> {
-  const { Capacitor, CapacitorHttp } = await import("@capacitor/core");
+  const { CapacitorHttp } = await import("@capacitor/core");
   const { Filesystem, Directory } = await import("@capacitor/filesystem");
   const directory = Directory.Data;
   const probe = await Filesystem.getUri({ path: "packs", directory });
-  const root = probe.uri.replace(/\/packs$/, "");
+  const root = probe.uri.replace(/\/+$/, "").replace(/\/packs$/, "");
   const dirOf = (p: string): string => p.slice(0, Math.max(0, p.lastIndexOf("/")));
 
   return {
@@ -90,7 +103,7 @@ export async function capacitorDevice(): Promise<Device> {
     async list(dir) {
       try { return (await Filesystem.readdir({ path: dir, directory })).files.map((f) => f.name); } catch { return []; }
     },
-    uri(path) { return Capacitor.convertFileSrc(`${root}/${path}`); },
+    uri(path) { return localFileUrl(location.origin, root, path); },
     async getText(url, timeoutMs = 15000) {
       const res = await CapacitorHttp.get({ url, responseType: "text", connectTimeout: timeoutMs, readTimeout: timeoutMs });
       return { status: res.status, text: bodyText(res.data) };
